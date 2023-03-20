@@ -19,7 +19,6 @@ Using Ansible with Terraform help to speedup deployment time.
 - Setup a new Gophish Docker Container
 
 ## Supported Cloud Providers
-
 |        Logo        |   Provider    |   Services   |
 |:------------------:|:-------------:|:------------:|
 |           <img src="https://github.com/froyo75/SpREaD/blob/6a12ddca2145bfeeddb212f8cb6d1863a589474e/images/aws.png" width="60px">         |      AWS         |      EC2        |
@@ -27,3 +26,19 @@ Using Ansible with Terraform help to speedup deployment time.
 |  <img src="https://github.com/froyo75/SpREaD/blob/7f55778f4d7988bcafba1e9eb10c56b0f27248ef/images/azure.png" width="90px">  |     Azure     |     CDN      |
 | <img src="https://github.com/froyo75/SpREaD/blob/7f55778f4d7988bcafba1e9eb10c56b0f27248ef/images/mailgun.png" width="50px"> |    Mailgun    | SMTP domains |
 
+## Supported Registrars
+|        Logo        |   Provider    |   Services   |
+|:------------------:|:-------------:|:------------:|
+|            <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/gandi.jpg" width="100px">        |      Gandi.net         |      DNS        |
+
+## Supported C2 Frameworks
+|        Logo        |   Name    |   License   |
+|:------------------:|:-------------:|:------------:|
+|            <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/brc4.png" width="70px">        |      Brute Ratel C4         |      Commercial        |
+
+## Docker Containers
+|         Logo         |  Service  |    Image Path    |
+|:--------------------:|:---------:|:----------------:|
+| <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/evilginx2.png" width="70px"> | Evilginx2 | Docker/evilginx2 |
+|  <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/gophish.png" width="50px">  |  Gophish  |  Docker/gophish  |
+|  <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/mailu.png" width="70px">  |  Mailu  |  Docker/mailu  |
