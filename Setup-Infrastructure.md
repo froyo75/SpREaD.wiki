@@ -1,4 +1,3 @@
-# Setup Infrastructure
 ## Install Ansible+Terraform+Azure CLI
 
 **Install Ansible ([Ubuntu/Debian](https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html#installing-ansible-on-ubuntu))**
