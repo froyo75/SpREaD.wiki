@@ -105,3 +105,28 @@ docker logs gophish
 ```
 
 ## Mailu
+[Mailu](https://mailu.io/) - Mailu is a simple yet full-featured mail server as a set of Docker images. It is free software (both as in free beer and as in free speech), open to suggestions and external contributions. The project aims at providing people with an easily setup, easily maintained and full-featured mail server while not shipping proprietary software nor unrelated features often found in popular groupware.
+
+**Mailu Folders Description**
+| Name               | Description                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------- |
+| app                | Contains Mailu container's data                                                                                    |
+| app/dkim           | Folder to store the Mailu DKIM key which is automatically added when using `configure_mailu` Ansible role |
+| clean.sh           | Remove all containers + images (clean install) for debugging purposes                                   |
+| docker-compose.yml | Contains the Mailu container deployment configuration settings                                          |
+| Dockerfile         | Contains instructions to build a new Mailu container image                                              |
+| startMailu.sh      | Bash script to automatically build and run new Mailu container using *docker-compose* tool              |
+| stopMailu.sh       | Bash script to automatically stop and remove the Mailu container using *docker-compose* tool            |
+| Ansible/roles/configure_mailu/templates/mailu.env.j2     | Mailu configuration file template which is automatically populated when using `configure_mailu` Ansible role|
+
+**Start/Stop Mailu container**
+```shell
+./startMailu.sh
+# OR
+./stopMailu.sh
+```
+
+**Monitoring the Mailu server**
+```shell
+docker-compose logs
+```
