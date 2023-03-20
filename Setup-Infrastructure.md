@@ -108,7 +108,7 @@ ansible-playbook -i inventory/ --limit vps_test init-vps.yml
 
 **Run a specific role "configure_timezone" against a specific target "vps_test"**
 ```shell
-# Run "setup" module to display facts from a single host "vps_test" and store them indexed at C(/tmp/facts) 
+# Run "setup" module to display facts from a single host "vps_test" and store them indexed at `/tmp/facts` 
 ansible -m setup -i inventory vps_test
 
 # Run "service_facts" module to return service state information as fact data against a single host "vps_test"
