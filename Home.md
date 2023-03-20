@@ -22,8 +22,8 @@ Using Ansible with Terraform help to speedup deployment time.
 
 |        Logo        |   Provider    |   Services   |
 |:------------------:|:-------------:|:------------:|
-|            <img src="images/aws.png" width="70px">        |      AWS         |      EC2        |
-|   <img src="images/do.png" width="70px">    | Digital Ocean |   Droplet    |
-|  <img src="images/azure.png" width="70px">  |     Azure     |     CDN      |
-| <img src="images/mailgun.png" width="50px"> |    Mailgun    | SMTP domains |
+|           <img src="https://github.com/froyo75/SpREaD/blob/6a12ddca2145bfeeddb212f8cb6d1863a589474e/images/aws.png" width="60px">         |      AWS         |      EC2        |
+|   <img src="https://github.com/froyo75/SpREaD/blob/6a12ddca2145bfeeddb212f8cb6d1863a589474e/images/do.png" width="70px">    | Digital Ocean |   Droplet    |
+|  <img src="https://github.com/froyo75/SpREaD/blob/7f55778f4d7988bcafba1e9eb10c56b0f27248ef/images/azure.png" width="90px">  |     Azure     |     CDN      |
+| <img src="https://github.com/froyo75/SpREaD/blob/7f55778f4d7988bcafba1e9eb10c56b0f27248ef/images/mailgun.png" width="50px"> |    Mailgun    | SMTP domains |
 
