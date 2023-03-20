@@ -1,0 +1,71 @@
+# Available Ansible Roles
+| Name                         | Description                                                                          | Vars/Templates/Files Path                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| backup_server                | Backup Server                                                                        | Ansible/scripts/                                                                                          |
+| change_hostname              | Change Hostname                                                                      | N/A                                                                                                       |
+| configure_dns                | Changing DNS settings on system                                                      | Ansible/roles/configure_dns/defaults/main.yml                                                             |
+| configure_gandi_dns_records  | Configure Gandi DNS Records                                                          | Ansible/roles/configure_gandi_dns_records/templates/ (ref. [[#Available DNS Template using Gandi's APIs]]) |
+| configure_gandi_glue_records | Configure Gandi Glue Records                                                         | N/A                                                                                                       |
+| configure_mailu              | Install and Configure Mailu Service                                                  | Ansible/roles/configure_mailu/templates/                                                                                                        |
+| configure_letsencrypt        | Configure Let's Encrypt SSL certificate                                              | N/A                                                                                                       |
+| configure_timezone           | Configure system's TimeZone                                                          | N/A                                                                                                       |
+| disable_ipv6                 | Disable IPv6 on system                                                               | N/A                                                                                                       |
+| disable_unnecessary_services | Disable Unnecessary Services on system                                               | Ansible/roles/disable_unnecessary_services/vars/os\_\<Distribution\>.yml                                  |
+| harden_iptables              | Harden Firewall rules                                                                | Ansible/iptables/                                                                                         |
+| harden_sshd                  | Harden SSH Service                                                                   | Ansible/roles/roles/harden_sshd/templates/                                                                |
+| install_apache2              | Install and Configure Apache2 Service                                                | Ansible/roles/install_apache2/templates/ (ref. [[#Available Apache2 Templates]])                          |
+| install_brc4                 | Install and Configure BRC4 server                                                    | Ansible/roles/install_brc4/files/                                                                         |
+| install_clonesite            | Install and Configure a clonesite                                                    | Ansible/clonesite/                                                                                        |
+| install_docker               | Install Docker service                                                               | N/A                                                                                                       |
+| install_kernel_headers       | Install Kernel Headers                                                               | N/A                                                                                                       |
+| install_nginx_reverse_proxy  | Install and Configure NGINX                                                          | Ansible/roles/install_nginx_reverse_proxy/templates/                                                      |
+| install_redirect_rules       | Install Redirect Rules for Apache2 service (https://github.com/0xZDH/redirect.rules) | Ansible/redirect_rules/                                                                                   |
+| setup_docker_container       | Setup Docker Containers                                                              | Docker/                                                                                                   |
+| update                       | Update and Upgrade system
+
+# Ansible Folders Description
+| Name                                          | Description                                                                                                                                     |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| brc4/<ansible_inventory_hostname>             | Contains brc4 configuration files including certificates + license file + services scripts for a specific host                                  |
+| certs/<server_domain>                         | Contains private keys and certificates in PEM format for a specific domain                                                                      |
+| clonesite/<server_domain>                     | Contains the clonesite HTML files and folders for a specific domain                                                                             |
+| dkim/<server_domain>                          | Contain the DKIM key for a specific domain                                                                                                      |
+| dkim/genDKIMKeys.sh                           | Bash script to generate a new DKIM key pair for a specific domain and a given Key Size                                                          |
+| inventory                                     | Contains Ansible’s inventory files and folders includings group's variables (inventory/group_vars) and host's variables (inventory/host_vars)   |
+| iptables/<service_type>                       | Contains the iptables rules for a specific service type (e.g brc4 or clonesite or evilginx2 or gophish or website)                              |
+| redirect_rules/<service_type>/<server_domain> | Contains the dynamic redirect rules for a given service type (e.g c2proxy or clonesite or gophish) and a specific domain                        |
+| roles                                         | Contains all available Ansible roles including variables, tasks, files, templates, and modules                                                  |
+| scripts                                       | Contains the backup script used by the `backup_server` role                                                                                     |
+| ssh/<op_name>                                 | Contains all SSH public keys (for public key authentication) that will be added to the "authorized_keys" file for the given user "ansible_user" |
+| ansible.cfg                                   | Contains the Ansible configuration settings                                                                                                     |
+| init-vps.yml                                  | Ansible playbook for deploying and hardening a new VPS                                                                                          |
+| init-clonesite.yml                            | Ansible playbook for deploying a new clonesite                                                                                                  |
+| init-c2proxy.yml                              | Ansible playbook for deploying a new C2Proxy                                                                                                    |
+| init-c2.yml                                   | Ansible playbook for deploying a new C2                                                                                                         |
+| init-evilginx2.yml                            | Ansible playbook for deploying a new Evilginx2 server                                                                                           |
+| init-gophish.yml                              | Ansible playbook for deploying a new Gophish server                                                                                             |
+
+# Available Service Type
+| Name      | Option/Mode   |
+| --------- | ------------------ |
+| brc4      | ratel or boomerang |
+| clonesite | N/A                |
+| evilginx2 | N/A                |
+| gophish   | N/A                |
+| mailu          |      dkim selector + key              |
+| website   | N/A                |
+| c2proxy   | N/A                |
+
+# Available DNS Templates using Gandi's APIs
+| Template Path                                                       | Description                                               |
+| ------------------------------------------------------------------- | --------------------------------------------------------- |
+| Ansible/roles/configure_gandi_dns_records/templates/default-a.j2    | Setting up a simple A Record for a given domain           |
+| Ansible/roles/configure_gandi_dns_records/templates/default-smtp.j2 | Setting up standard SMTP DNS records for a given domain   |
+| Ansible/roles/configure_gandi_dns_records/templates/mailgun-eu.j2   | Setting up Mailgun EU SMTP DNS records for a given domain |
+
+# Available Apache2 Templates
+| Template Path                                            | Description                                                       |
+| -------------------------------------------------------- | ----------------------------------------------------------------- |
+| Ansible/roles/install_apache2/templates/c2proxy-https.j2 | C2Proxy configuration with Let's Encrypt + dynamic redirect rules |
+| Ansible/roles/install_apache2/templates/default-https.j2 | Standard HTTPS server configuration with Let's Encrypt            |
+| Ansible/roles/install_apache2/templates/default-http.j2  | Standard HTTP server configuration                                |
