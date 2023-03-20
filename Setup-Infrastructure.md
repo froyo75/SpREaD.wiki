@@ -98,7 +98,7 @@ nano rtest.tfvars
 ./init-infra.sh rtest.tfvars <deploy|destroy>
 ```
 
-# Configure a specific target using Ansible
+## Configure a specific target using Ansible
 
 **Run a specific playbook "init-vps.yml" against a specific target "vps_test"**
 ```shell
