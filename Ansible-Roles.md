@@ -15,7 +15,7 @@
 | harden_sshd                  | Harden SSH Service                                                                   | Ansible/roles/roles/harden_sshd/templates/                                                                |
 | install_apache2              | Install and Configure Apache2 Service                                                | Ansible/roles/install_apache2/templates/ ([Available Apache2 Templates](https://github.com/froyo75/SpREaD/wiki/Ansible-Roles#available-apache2-templates))                          |
 | install_brc4                 | Install and Configure BRC4 server                                                    | Ansible/roles/install_brc4/files/                                                                         |
-| install_axiom                             |   Install, setup and configure a new axiom controller                                                                                   |     Ansible/axiom/                                                                                                       |
+| install_axiom                             |   Install, setup and configure a new axiom controller                                                                                   |     Ansible/axiom/                                                                                                      |
 | install_clonesite            | Install and Configure a clonesite                                                    | Ansible/clonesite/                                                                                        |
 | install_docker               | Install Docker service                                                               | N/A                                                                                                       |
 | install_kernel_headers       | Install Kernel Headers                                                               | N/A                                                                                                       |
@@ -74,3 +74,11 @@
 | Ansible/roles/install_apache2/templates/c2proxy-https.j2 | C2Proxy configuration with Let's Encrypt + dynamic redirect rules |
 | Ansible/roles/install_apache2/templates/default-https.j2 | Standard HTTPS server configuration with Let's Encrypt            |
 | Ansible/roles/install_apache2/templates/default-http.j2  | Standard HTTP server configuration                                |
+
+## Additional Scripts
+| Path                                                             | Description                                                                                                                  |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Ansible/roles/install_axiom/files/axiom_aws_cleanup.sh           | Delete the security group and remove the Amazon Machine Image (AMI) associated with the Axiom profile.                    |
+| Ansible/roles/install_axiom/files/fix_aws_axiom_account_setup.sh | Fix AWS Axiom account setup when performing an unattended install, it also add a new security group for Axiom EC2 instances. |
+| Ansible/roles/install_axiom/files/getinfos.sh                                                                 |  Retrieve information from Axiom instances (e.g. Hostname, IP Infos, DNS config etc.).                                                                                                                            |
+| Ansible/roles/install_axiom/files/recon_axiom.sh                    | Automate reconnaissance using a specific Axiom fleet. It uses a lot of techniques (passive/active subdomain enumeration, ports scanning, screenshots, nuclei scans, Fetch known URLs etc...).                                    |
