@@ -15,6 +15,7 @@
 | harden_sshd                  | Harden SSH Service                                                                   | Ansible/roles/roles/harden_sshd/templates/                                                                |
 | install_apache2              | Install and Configure Apache2 Service                                                | Ansible/roles/install_apache2/templates/ ([Available Apache2 Templates](https://github.com/froyo75/SpREaD/wiki/Ansible-Roles#available-apache2-templates))                          |
 | install_brc4                 | Install and Configure BRC4 server                                                    | Ansible/roles/install_brc4/files/                                                                         |
+| install_axiom                             |   Install, setup and configure a new axiom controller                                                                                   |     Ansible/axiom/                                                                                                       |
 | install_clonesite            | Install and Configure a clonesite                                                    | Ansible/clonesite/                                                                                        |
 | install_docker               | Install Docker service                                                               | N/A                                                                                                       |
 | install_kernel_headers       | Install Kernel Headers                                                               | N/A                                                                                                       |
@@ -26,6 +27,7 @@
 ## Ansible Folders Description
 | Name                                          | Description                                                                                                                                     |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| axiom/<ansible_inventory_hostname>            | Contains the Axiom configuration file `axiom.json` to setup a new Axiom controller instance for a specific host                                 |
 | brc4/<ansible_inventory_hostname>             | Contains brc4 configuration files including certificates + license file + services scripts for a specific host                                  |
 | certs/<server_domain>                         | Contains private keys and certificates in PEM format for a specific domain                                                                      |
 | clonesite/<server_domain>                     | Contains the clonesite HTML files and folders for a specific domain                                                                             |
@@ -38,23 +40,26 @@
 | scripts                                       | Contains the backup script used by the `backup_server` role                                                                                     |
 | ssh/<op_name>                                 | Contains all SSH public keys (for public key authentication) that will be added to the "authorized_keys" file for the given user "ansible_user" |
 | ansible.cfg                                   | Contains the Ansible configuration settings                                                                                                     |
+| init-axiom.yml                                              |    Ansible playbook for deploying a new Axiom controller                                                                                                                                             |
 | init-vps.yml                                  | Ansible playbook for deploying and hardening a new VPS                                                                                          |
 | init-clonesite.yml                            | Ansible playbook for deploying a new clonesite                                                                                                  |
 | init-c2proxy.yml                              | Ansible playbook for deploying a new C2Proxy                                                                                                    |
-| init-c2.yml                                   | Ansible playbook for deploying a new C2                                                                                                         |
+| init-c2server.yml                                   | Ansible playbook for deploying a new C2                                                                                                         |
 | init-evilginx2.yml                            | Ansible playbook for deploying a new Evilginx2 server                                                                                           |
 | init-gophish.yml                              | Ansible playbook for deploying a new Gophish server                                                                                             |
+| init-mailu.yml                              | Ansible playbook for deploying a new Mailu server                                                                                             |
 
 ## Available Service Type
 | Name      | Option/Mode   |
 | --------- | ------------------ |
-| brc4      | ratel or boomerang |
+| c2server      | ratel or boomerang |
 | clonesite | N/A                |
 | evilginx2 | N/A                |
 | gophish   | N/A                |
 | mailu          |      dkim selector + key              |
 | website   | N/A                |
 | c2proxy   | N/A                |
+| axiom     | N/A                |
 
 ## Available DNS Templates using Gandi's APIs
 | Template Path                                                       | Description                                               |
