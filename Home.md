@@ -12,11 +12,13 @@ Using Ansible with Terraform help to speedup deployment time.
 - Create and deploy a new VPS with firewall+sshd hardening
 - Configure a new C2Proxy (with Let's Encrypt + dynamic redirect.rules support)
 - Configure a new Clonesite (with Let's Encrypt support)
-- Configure a new C2 (BRC4 support only)
+- Configure a new C2 ([BRC4](https://bruteratel.com/) support only)
 - Configure DNS records (+ SMTP templates) using Gandi's APIs
 - Configure DNS Glue records (+ SMTP templates) using Gandi's APIs
-- Setup a new Evilginx2 Docker Container
-- Setup a new Gophish Docker Container
+- Setup a new [Evilginx2](https://github.com/kgretzky/evilginx2) Docker Container
+- Setup a new [Gophish](https://github.com/gophish/gophish) Docker Container
+- Setup a new [Mailu](https://github.com/Mailu/Mailu) Docker Container
+- Configure and deploy a new [Axiom](https://github.com/pry0cc/axiom) controller
 
 ## Supported Cloud Providers
 |        Logo        |   Provider    |   Services   |
@@ -42,3 +44,8 @@ Using Ansible with Terraform help to speedup deployment time.
 | <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/evilginx2.png" width="70px"> | Evilginx2 | Docker/evilginx2 |
 |  <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/gophish.png" width="50px">  |  Gophish  |  Docker/gophish  |
 |  <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/mailu.png" width="70px">  |  Mailu  |  Docker/mailu  |
+
+## Additional Support
+|       Logo        |  Service   |
+|:-----------------:| --- |
+| <img src="https://github.com/froyo75/SpREaD/blob/af0374d30821ff36740c0ac1f552420b816dc8f5/images/axiom.png" width="350px"> |   Axiom  |
