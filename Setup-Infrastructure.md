@@ -114,3 +114,10 @@ ansible -m service_facts -i inventory vps_test
 ######################################################################
 ansible -i inventory -m import_role -a name=configure_timezone vps_test
 ```
+## Configure Axiom
+
+To set up a new Axiom instance, you need to create a new profile and add it to the Ansible folder`Ansible/axiom/<ansible_inventory_hostname>`. If no profile is found, the configuration file `Ansible/axiom/default.json` will be used instead.
+
+## Configure Iptables
+
+This file contains the iptables rules for a specific host`Ansible/iptables/<service_type>/<ansible_inventory_hostname>`. If no iptables rules are provided, the default rules located in `Ansible/iptables/<service_type>/rules.v4` will be used instead for the corresponding service type (e.g. c2proxy, c2server, clonesite, evilginx2, gophish, mailu, axiom, recon or website).
