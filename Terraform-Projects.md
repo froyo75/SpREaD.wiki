@@ -7,11 +7,6 @@
 | mailgun      | Create a new Mailgun domain                                        |
 
 **Terraform Scripts Description**
-| Name         | Description                                                        |
-| ------------ | ------------------------------------------------------------------ |
-| cleanTerraform.sh | Remove all terraform backup and state files and cached provider plugins and modulese |
-| revokeSSHAccess.sh | Script to invoke the `revoke-ssh-access.yml` Ansible playbook |
-| updateBRC4Role.sh | Script to automatically update the Ansible `install_brc4` role for provisioning a new version of BRC4 |
 
 Each Terraform project folder (***aws/azure/digitalocean/mailgun***) contains a "***Sample***" folder to quickly help create and build a new infrastructure for a given provider.
 
@@ -288,3 +283,11 @@ domains = {
   }
 }
 ```
+## Additional Scripts
+
+| Name               | Description                                                                                           |
+| ------------------ | ----------------------------------------------------------------------------------------------------- |
+| cleanTerraform.sh  | Remove all terraform backup and state files and cached provider plugins and modules.                  |
+| genSSHConfig.sh                   |  Create A SSH Config File `~/.ssh/config` automatically by specifying a Ansible inventory.                                                                                                     |
+| revokeSSHAccess.sh | Script to invoke the `revoke-ssh-access.yml` Ansible playbook.                                         |
+| updateBRC4Role.sh  | Script to automatically update the Ansible `install_brc4` role for provisioning a new version of BRC4. |
