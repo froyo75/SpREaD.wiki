@@ -23,7 +23,7 @@ Each Terraform project folder (***aws/azure/digitalocean/mailgun***) contains a 
 | clonesite.tfvars | Variable definitions for deploying one or multiple Clonesites                                                                                                                   |
 | evilginx2.tfvars | Variable definitions for deploying one or multiple Evilginx2 servers                                                                                                            |
 | gophish.tfvars   | Variable definitions for deploying one or multiple Gophish servers                                                                                                              |
-| recon.tfvars     | Variable definitions for deploying one or multiple manual Recon servers                                                                                                         |
+| recon.tfvars     | Variable definitions for deploying one or multiple manual Recon or Axiom servers                                                                                                         |
 | hosts.tpl        | Template to automatically fill up the Ansible inventory file for a given "op_name" (aka operation name)                                                                         |
 | host_vars.tpl    | Template to automatically fill up Ansible host variables                                                                                                                        |
 | init-infra.sh    | Bash script to automatically initialize, evaluate the Terraform configuration and execute the planned changes to each resource using the relevant infrastructure provider's API |
@@ -82,6 +82,7 @@ hosts = {
     vps_smtp_dkim_domain_key       = ""
     vps_smtp_dkim_selector         = ""
     vps_c2_mode                    = ""
+    vps_c2_framework               = ""
   },
   "rtX-c2proxy-tata-com" = {
     aws_name                       = "tata.com"
@@ -103,6 +104,7 @@ hosts = {
     vps_smtp_dkim_domain_key       = ""
     vps_smtp_dkim_selector         = ""
     vps_c2_mode                    = ""
+    vps_c2_framework               = ""
   }
 }
 ```
@@ -112,6 +114,7 @@ hosts = {
 | Name             | Description                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | sample           | Contains a set of configuration files to quickly help create and build a new Digital Ocean infrastructure                                                                       |
+| cs.tfvars      | Variable definitions for deploying one or multiple Cobalt Strike servers                                                                                                                 |
 | brc4.tfvars      | Variable definitions for deploying one or multiple BRC4 servers                                                                                                                 |
 | c2proxy.tfvars   | Variable definitions for deploying one or multiple C2Proxies                                                                                                                    |
 | clonesite.tfvars | Variable definitions for deploying one or multiple Clonesites                                                                                                                   |
@@ -172,6 +175,8 @@ hosts = {
 
 		vps_c2_mode = ""
 
+                vps_c2_framework               = ""
+
 	},
 
 	"c2proxy-tata-com" = {
@@ -213,13 +218,14 @@ hosts = {
 		vps_smtp_dkim_selector = ""
 
 		vps_c2_mode = ""
-
+                
+                vps_c2_framework               = ""
 	}
 
 }
 ```
 
-***Each variables definitions file (*e.g. brc4.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx2.tfvars, gophish.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2 servers etc.***
+***Each variables definitions file (*e.g. cs.tfvars, brc4.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx2.tfvars, gophish.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. c2server, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2 servers etc.***
 
 ## Azure
 **Azure Folders Description**
