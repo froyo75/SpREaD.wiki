@@ -120,7 +120,7 @@ hosts = {
 | clonesite.tfvars | Variable definitions for deploying one or multiple Clonesites                                                                                                                   |
 | evilginx2.tfvars | Variable definitions for deploying one or multiple Evilginx2 servers                                                                                                            |
 | gophish.tfvars   | Variable definitions for deploying one or multiple Gophish servers                                                                                                              |
-| recon.tfvars     | Variable definitions for deploying one or multiple manual Recon servers                                                                                                         |
+| recon.tfvars     | Variable definitions for deploying one or multiple manual Recon or Axiom servers                                                                                                         |
 | hosts.tpl        | Template to automatically fill up the Ansible inventory file for a given "op_name" (aka operation name)                                                                         |
 | host_vars.tpl    | Template to automatically fill up Ansible host variables                                                                                                                        |
 | init-infra.sh    | Bash script to automatically initialize, evaluate the Terraform configuration and execute the planned changes to each resource using the relevant infrastructure provider's API |
