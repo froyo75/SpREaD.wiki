@@ -37,7 +37,7 @@ Using Ansible with Terraform help to speedup deployment time.
 |        Logo        |   Name    |   License   |
 |:------------------:|:-------------:|:------------:|
 |            <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/brc4.png" width="70px">        |      Brute Ratel C4         |      Commercial        |
-|            <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/cobaltstrike.png" width="70px">        |      Cobalt Strike         |      Commercial        |
+|            <img src="https://github.com/froyo75/SpREaD/blob/fed8ba06b30437b9cb991a50884852ad5feb242a/images/cobaltstrike.png" width="250px">        |      Cobalt Strike         |      Commercial        |
 
 ## Docker Containers
 |         Logo         |  Service  |    Image Path    |
