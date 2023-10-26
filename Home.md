@@ -12,7 +12,7 @@ Using Ansible with Terraform help to speedup deployment time.
 - Create and deploy a new VPS with firewall+sshd hardening
 - Configure a new C2Proxy (with Let's Encrypt + dynamic redirect.rules support)
 - Configure a new Clonesite (with Let's Encrypt support)
-- Configure a new C2 ([BRC4](https://bruteratel.com/) support only)
+- Configure a new C2 server ([BRC4](https://bruteratel.com/) and [Cobalt Strike](https://www.cobaltstrike.com/) support only)
 - Configure DNS records (+ SMTP templates) using Gandi's APIs
 - Configure DNS Glue records (+ SMTP templates) using Gandi's APIs
 - Setup a new [Evilginx2](https://github.com/kgretzky/evilginx2) Docker Container
@@ -37,6 +37,7 @@ Using Ansible with Terraform help to speedup deployment time.
 |        Logo        |   Name    |   License   |
 |:------------------:|:-------------:|:------------:|
 |            <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/brc4.png" width="70px">        |      Brute Ratel C4         |      Commercial        |
+|            <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/cobaltstrike.png" width="70px">        |      Cobalt Strike         |      Commercial        |
 
 ## Docker Containers
 |         Logo         |  Service  |    Image Path    |
