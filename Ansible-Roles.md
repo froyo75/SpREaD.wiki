@@ -52,9 +52,9 @@
 | init-mailu.yml                              | Ansible playbook for deploying a new Mailu server                                                                                             |
 
 ## Available Service Type
-| Name      | Options/Modes   |
+| Name      | Specific Options/Modes   |
 | --------- | ------------------ |
-| c2server      | ratel or boomerang |
+| c2server      | ratel or boomerang (brc4) |
 | clonesite | N/A                |
 | evilginx2 | N/A                |
 | gophish   | N/A                |
