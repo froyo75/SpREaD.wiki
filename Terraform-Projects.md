@@ -17,6 +17,7 @@ Each Terraform project folder (***aws/azure/digitalocean/mailgun***) contains a 
 | Name             | Description                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | sample           | Contains a set of configuration files to quickly help create and build a new AWS infrastructure                                                                       |
+| cs.tfvars      | Variable definitions for deploying one or multiple Cobalt Strike servers                                                                                                                 |
 | brc4.tfvars      | Variable definitions for deploying one or multiple BRC4 servers                                                                                                                 |
 | c2proxy.tfvars   | Variable definitions for deploying one or multiple C2Proxies                                                                                                                    |
 | clonesite.tfvars | Variable definitions for deploying one or multiple Clonesites                                                                                                                   |
