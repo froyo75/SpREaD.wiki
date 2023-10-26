@@ -15,6 +15,7 @@
 | harden_sshd                  | Harden SSH Service                                                                   | Ansible/roles/roles/harden_sshd/templates/                                                                |
 | install_apache2              | Install and Configure Apache2 Service                                                | Ansible/roles/install_apache2/templates/ ([Available Apache2 Templates](https://github.com/froyo75/SpREaD/wiki/Ansible-Roles#available-apache2-templates))                          |
 | install_brc4                 | Install and Configure BRC4 server                                                    | Ansible/roles/install_brc4/files/                                                                         |
+| install_cobaltstrike                 | Install and Configure Cobalt Strike team server                                                    | Ansible/roles/install_cobaltstrike/files/                                                                         |
 | install_axiom                             |   Install, setup and configure a new axiom controller                                                                                   |     Ansible/axiom/                                                                                                      |
 | install_clonesite            | Install and Configure a clonesite                                                    | Ansible/clonesite/                                                                                        |
 | install_docker               | Install Docker service                                                               | N/A                                                                                                       |
@@ -28,6 +29,7 @@
 | Name                                          | Description                                                                                                                                     |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | axiom/<ansible_inventory_hostname>            | Contains the Axiom configuration file `axiom.json` to setup a new Axiom controller instance for a specific host                                 |
+| cobaltstrike/<ansible_inventory_hostname>            | Contains the service scripts 
 | brc4/<ansible_inventory_hostname>             | Contains brc4 configuration files including certificates + license file + services scripts for a specific host                                  |
 | certs/<server_domain>                         | Contains private keys and certificates in PEM format for a specific domain                                                                      |
 | clonesite/<server_domain>                     | Contains the clonesite HTML files and folders for a specific domain                                                                             |
