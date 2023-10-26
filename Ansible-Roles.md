@@ -46,7 +46,7 @@
 | init-vps.yml                                  | Ansible playbook for deploying and hardening a new VPS                                                                                          |
 | init-clonesite.yml                            | Ansible playbook for deploying a new clonesite                                                                                                  |
 | init-c2proxy.yml                              | Ansible playbook for deploying a new C2Proxy                                                                                                    |
-| init-c2server.yml                                   | Ansible playbook for deploying a new C2                                                                                                         |
+| init-c2server.yml                                   | Ansible playbook for deploying a new C2 server                                                                                                         |
 | init-evilginx2.yml                            | Ansible playbook for deploying a new Evilginx2 server                                                                                           |
 | init-gophish.yml                              | Ansible playbook for deploying a new Gophish server                                                                                             |
 | init-mailu.yml                              | Ansible playbook for deploying a new Mailu server                                                                                             |
