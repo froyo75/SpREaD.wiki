@@ -343,7 +343,7 @@ A new NextCloud server can be setup using the Ansible playbook `init-nextcloud.y
 
 #### Setup a new Mailu server
 
-A new Mailu server can be set up using the Ansible playbook `init-mailu.yml`. To properly configure the SMTP server, a DKIM key is required. The `Ansible/dkim/genDKIMKeys.sh` script can be used to generate a new DKIM key pair for a specific domain and a given key size. Once generated, the DKIM key must be copied to the 'Ansible/dkim/<vps_domain>' folder and renamed as '{{ vps_domain }}.dkim.key'.
+A new Mailu server can be set up using the Ansible playbook `init-mailu.yml`. To properly configure the SMTP server, a DKIM key is required. The `Ansible/dkim/genDKIMKeys.sh` script can be used to generate a new DKIM key pair for a specific domain and a given key size. Once generated, the DKIM key must be copied to the `Ansible/dkim/<vps_domain>` folder and renamed as `{{ vps_domain }}.dkim.key`.
 
 The following variables can be used to set up a Gandi.net SMTP configuration:
 
@@ -395,12 +395,12 @@ vps_smtp_dkim_selector         = "mx"
 
 ## Configure a specific target using Ansible
 
-**Run a specific playbook "init-vps.yml" against a specific target "vps_test"**
+**Run a specific playbook `init-vps.yml` against a specific target "vps_test"**
 ```shell
 ansible-playbook -i inventory/ --limit vps_test init-vps.yml
 ```
 
-**Run a specific role "configure_timezone" against a specific target "vps_test"**
+**Run a specific role `configure_timezone` against a specific target "vps_test"**
 ```shell
 # Run "setup" module to display facts from a single host "vps_test" and store them indexed at `/tmp/facts` 
 ansible -m setup -i inventory vps_test
