@@ -39,7 +39,7 @@
 | dkim/<server_domain>                          | Contain the DKIM key for a specific domain                                                                                                      |
 | dkim/genDKIMKeys.sh                           | Bash script to generate a new DKIM key pair for a specific domain and a given Key Size                                                          |
 | inventory                                     | Contains Ansible’s inventory files and folders includings group's variables (inventory/group_vars) and host's variables (inventory/host_vars)   |
-| iptables/<service_type>                       | Contains the iptables rules for a specific service type (e.g brc4 or clonesite or evilginx2 or gophish or website)                              |
+| iptables/<service_type>                       | Contains the iptables rules for a specific service type (e.g brc4 or clonesite or evilginx or gophish or website)                              |
 | redirect_rules/<service_type>/<server_domain> | Contains the dynamic redirect rules for a given service type (e.g c2proxy or clonesite or gophish) and a specific domain                        |
 | roles                                         | Contains all available Ansible roles including variables, tasks, files, templates, and modules                                                  |
 | scripts                                       | Contains the backup script used by the `backup_server` role                                                                                     |
@@ -53,8 +53,8 @@
 | init-gophish.yml                              | Ansible playbook for deploying a new Gophish server                                                                                             |
 | init-mailu.yml                              | Ansible playbook for deploying a new Mailu server                                                                                             |
 | init-nextcloud.yml | Ansible playbook for deploying a new NextCloud server |
-| init-evilginx.yml | Ansible playbook for deploying a new Evilginx3 server |
-| init-evilginx-cdn.yml | Ansible playbook for deploying a new Evilginx3 server with CDN support |
+| init-evilginx.yml | Ansible playbook for deploying a new Evilginx server |
+| init-evilginx-cdn.yml | Ansible playbook for deploying a new Evilginx server with CDN support |
 | revoke-ssh-access.yml | Ansible playbook for revoking users' access (using SSH public keys) |
 
 ## Available Service Type
@@ -90,7 +90,7 @@
 | Template Path                                            | Description                                                       |
 | -------------------------------------------------------- | ----------------------------------------------------------------- |
 | Ansible/roles/install_nginx/templates/default.j2 | Default HTTP/HTTPS template configuration |
-| Ansible/roles/install_nginx/templates/evilginx-cdn.j2 | HTTP/HTTPS template configuration for Evilginx3 with CDN support |
+| Ansible/roles/install_nginx/templates/evilginx-cdn.j2 | HTTP/HTTPS template configuration for Evilginx with CDN support |
 | Ansible/roles/install_nginx/templates/nginx.conf.j2 | NGINX server configuration |
 
 ## Additional Scripts
