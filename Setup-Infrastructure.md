@@ -341,6 +341,9 @@ A new NextCloud server can be setup using the Ansible playbook `init-nextcloud.y
 > [!NOTE]
 > The **nextcloud.env** file stored in **Docker/nextcloud** folder can be used to customize the NextCloud container.
 
+> [!IMPORTANT]
+> By default, the NextCloud server is configured to only listen on 127.0.0.1 on port 8080 for security reasons. To access the server, it is required to set up SSH Local Port Forwarding using the following command: `ssh -p2222 -i <SSH_KEY> -q -C -n -N -T -f -L 127.0.0.1:<MY_CUSTOM_PORT>:127.0.0.1:8080 <USER>@<NextCloud IP Address>`
+
 #### Setup a new Mailu server
 
 A new Mailu server can be set up using the Ansible playbook `init-mailu.yml`. To properly configure the SMTP server, a DKIM key is required. The `Ansible/dkim/genDKIMKeys.sh` script can be used to generate a new DKIM key pair for a specific domain and a given key size. Once generated, the DKIM key must be copied to the `Ansible/dkim/<vps_domain>` folder and renamed as `{{ vps_domain }}.dkim.key`.
