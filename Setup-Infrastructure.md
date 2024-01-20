@@ -308,7 +308,7 @@ When deploying a new Cobalt Strike team server, the Ansible role `install_cobalt
 `Ansible/cobaltstrike/<cobaltstrike c2 name>/cs.sh` as a service.
 
 > [!IMPORTANT]
-> The `Ansible/install_cobaltstrike/files/cs.zip` archive contains the 'cobaltstrike.zip' file, including the team server, certificates, license file, and configuration files.
+> The `Ansible/install_cobaltstrike/files/cs.zip` archive contains the [cobaltstrike.zip](https://download.cobaltstrike.com/download) file, including the team server, certificates, license file, and configuration files.
 
 #### Havoc
 
