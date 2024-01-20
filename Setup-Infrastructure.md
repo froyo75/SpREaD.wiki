@@ -157,7 +157,7 @@ $ cp rules.v4 Ansible/iptables/axiom/rtX-axiom
 To set up a new Axiom instance, you need to create a new Axiom profile and add it to the Ansible folder: `Ansible/axiom/<ansible_inventory_hostname>`. If no profile is found, the configuration file `Ansible/axiom/default.json` will be used instead.
 
 > [!IMPORTANT]
-> When deploying a new Axiom instance, a new base images/snapshot will be created according to the Axiom configuration (Ansible/axiom/default.json) provided. Don't forget to remove the associated Axiom images/snapshot before destroying the Axiom instance using the **axiom_aws_cleanup.sh** script, which is available in the home folder on the Axiom instance or at **Ansible/roles/install_axiom/files/axiom_aws_cleanup.sh**.
+> When deploying a new Axiom instance, a new base images/snapshot will be created according to the Axiom configuration (**Ansible/axiom/default.json**) provided. Don't forget to remove the associated Axiom images/snapshot before destroying the Axiom instance using the **axiom_aws_cleanup.sh** script, which is available in the home folder on the Axiom instance or at **Ansible/roles/install_axiom/files/axiom_aws_cleanup.sh**.
 
 > [!TIP]
 > A **recon_axiom.sh** script is available in the home folder on the Axiom instance to automate the process of reconnaissance and information gathering. It provides various techniques: passive/active subdomain enumeration, ports scanning, screenshots, nuclei scans, Fetch known URLs etc.
