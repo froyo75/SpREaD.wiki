@@ -1,53 +1,56 @@
 # Available Docker Images
 
-##  Evilginx2
+##  Evilginx3
 
-[Evilginx2](https://github.com/kgretzky/evilginx2) - Standalone man-in-the-middle attack framework used for phishing login credentials along with session cookies, allowing for the bypass of 2-factor authentication protection.
+[Evilginx3](https://github.com/kgretzky/evilginx2) is a standalone man-in-the-middle attack framework used for phishing login credentials along with session cookies, allowing for the bypass of 2-factor authentication protection.
 
 ***This container runs without any IOCs or Evilginx Eggs + custom IP blacklist to block access to vendor sandboxes (Original from [YCSM](https://github.com/infosecn1nja/ycsm/blob/master/maps/ip_blacklist.conf))***
 
-**Evilginx2 Folders Description**
+**Evilginx Folders Description**
 
 | Name               | Description                                                                                         |
 | ------------------ | --------------------------------------------------------------------------------------------------- |
-| app                | Contains Evilginx2 configuration files including predefined phishlets + a  custom IP blacklist file |
+| app                | Contains Evilginx configuration files including predefined phishlets + a  custom IP blacklist file |
 | clean.sh           | Remove all containers + images (clean install) for debugging purposes                               |
-| docker-compose.yml | Contains the Evilginx2 container deployment configuration settings                                  |
-| Dockerfile         | Contains instructions to build a new Evilginx2 container image                                      |
-| startEvilGinx2.sh  | Bash script to automatically build and run new Evilginx2 container using *docker-compose* tool      |
-| stopEvilGinx2.sh   | Bash script to automatically stop and remove the Evilginx2 container using *docker-compose* tool    |
+| docker-compose.yml | Contains the Evilginx container deployment configuration settings                                  |
+| Dockerfile         | Contains instructions to build a new Evilginx container image                                      |
+| startEvilGinx.sh  | Bash script to automatically build and run new Evilginx container using *docker-compose* tool      |
+| stopEvilGinx.sh   | Bash script to automatically stop and remove the Evilginx container using *docker-compose* tool    |
 
-**Start/Stop Evilginx2 container**
+> [!NOTE]
+> A version of Evilginx with CDN support is also available on ***Docker/evilginx-cdn*** to bypass network security filters. This version is preconfigured with the ***azureedge.net*** domain. The ***phish_sub*** parameters in the provided phislets are set with default endpoint names. Don't forget to modify them according to your configuration.
+
+**Start/Stop Evilginx container**
 ```shell
-./startEvilGinx2.sh
+./startEvilGinx.sh
 # OR
-./stopEvilGinx2.sh
+./stopEvilGinx.sh
 ```
 
 **Get a bash shell in the container**
 ```shell
-docker exec -it evilginx2 /bin/bash
+docker exec -it evilginx /bin/bash
 ```
 
-**Run Evilginx2 in the running container using developer and debug mode**
+**Run Evilginx in the running container using developer and debug mode**
 ```shell
 bash-5.1# evilginx -p /app/phishlets/ -developer -debug
 ```
 
-**Evilginx2 Config**
+**Evilginx Config**
 
 ```shell
 ./app/
 ```
 
-**Display Evilginx2 container logs**
+**Display Evilginx container logs**
 
 ```shell
-docker logs evilginx2
+docker logs evilginx
 ```
 
 ## Gophish
-[Gophish](https://github.com/gophish/gophish) - Gophish is an open-source phishing toolkit designed for businesses and penetration testers. It provides the ability to quickly and easily setup and execute phishing engagements and security awareness training.
+[Gophish](https://github.com/gophish/gophish) is an open-source phishing toolkit designed for businesses and penetration testers. It provides the ability to quickly and easily setup and execute phishing engagements and security awareness training.
 
 ***This container runs a custom version of GoPhish without any IOCs and signature + custom 404 page using a mod version of "phish.go" file (Original from [edermi-gophish_mods](https://github.com/edermi/gophish_mods/blob/master/controllers/phish.go))***
 
@@ -82,7 +85,7 @@ LOG_LEVEL=debug
 RECIPIENT_PARAMETER=appid
 ```
 
-**Start/Stop Evilginx2 container**
+**Start/Stop GoPhish container**
 ```shell
 ./startGoPhish.sh
 # OR
@@ -101,11 +104,11 @@ docker exec -it gophish /bin/bash
 
 **Display Gophish container logs**
 ```shell
-docker logs gophish
+docker compose logs
 ```
 
 ## Mailu
-[Mailu](https://mailu.io/) - Mailu is a simple yet full-featured mail server as a set of Docker images. It is free software (both as in free beer and as in free speech), open to suggestions and external contributions. The project aims at providing people with an easily setup, easily maintained and full-featured mail server while not shipping proprietary software nor unrelated features often found in popular groupware.
+[Mailu](https://mailu.io/) is a simple yet full-featured mail server as a set of Docker images. It is free software (both as in free beer and as in free speech), open to suggestions and external contributions. The project aims at providing people with an easily setup, easily maintained and full-featured mail server while not shipping proprietary software nor unrelated features often found in popular groupware.
 
 **Mailu Folders Description**
 | Name               | Description                                                                                             |
@@ -128,5 +131,38 @@ docker logs gophish
 
 **Monitoring the Mailu server**
 ```shell
-docker-compose logs
+docker compose logs
 ```
+
+## NextCloud
+
+[NextCloud](https://nextcloud.com/) is an open source, self-hosted file sync and content collaboration platform with real-time document editing.
+
+This service is designed to offer a self-hosted collaboration platform and file synchronization for storing data and content during a Red Team engagement.
+
+**NextCloud Folders Description**
+
+| Name               | Description                                                                                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------- |
+| app                | Contains NextCloud container's data                                                                     |
+| clean.sh           | Remove all containers + images (clean install) for debugging purposes                                   |
+| docker-compose.yml | Contains the NextCloud container deployment configuration settings                                          |
+| Dockerfile         | Contains instructions to build a new NextCloud container image                                              |
+| startNextCloud.sh      | Bash script to automatically build and run new NextCloud container using *docker-compose* tool              |
+| stopNextCloud.sh       | Bash script to automatically stop and remove the NextCloud container using *docker-compose* tool            |
+| nextcloud.env     | Contains the environment variables for setting up the NextCloud server.|
+
+**Start/Stop NextCloud container**
+```shell
+./startNextCloud.sh
+# OR
+./stopNextCloud.sh
+```
+
+**Monitoring the NextCloud server**
+```shell
+docker compose logs
+```
+
+> [!TIP]
+> The ***Docker/nextcloud*** folder contains the **maintenanceDB.sh** for backing up or restoring the Nextcloud database.
