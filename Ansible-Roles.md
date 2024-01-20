@@ -15,14 +15,16 @@
 | harden_sshd                  | Harden SSH Service                                                                   | Ansible/roles/roles/harden_sshd/templates/                                                                |
 | install_apache2              | Install and Configure Apache2 Service                                                | Ansible/roles/install_apache2/templates/ ([Available Apache2 Templates](https://github.com/froyo75/SpREaD/wiki/Ansible-Roles#available-apache2-templates))                          |
 | install_brc4                 | Install and Configure BRC4 server                                                    | Ansible/roles/install_brc4/files/                                                                         |
-| install_cobaltstrike                 | Install and Configure Cobalt Strike team server                                                    | Ansible/roles/install_cobaltstrike/files/                                                                         |
+| install_cobaltstrike                 | Install and Configure Cobalt Strike team server                                                    | Ansible/roles/install_cobaltstrike/files/ (a 'cs.zip' archive file containing configuration files, profiles, and a license is required)                                                                         |
+| install_havoc | Install and Configure Havoc team server | N/A |
 | install_axiom                             |   Install, setup and configure a new axiom controller                                                                                   |     Ansible/axiom/                                                                                                      |
 | install_clonesite            | Install and Configure a clonesite                                                    | Ansible/clonesite/                                                                                        |
 | install_docker               | Install Docker service                                                               | N/A                                                                                                       |
 | install_kernel_headers       | Install Kernel Headers                                                               | N/A                                                                                                       |
-| install_nginx_reverse_proxy  | Install and Configure NGINX                                                          | Ansible/roles/install_nginx_reverse_proxy/templates/                                                      |
+| install_nginx | Install and Configure NGINX reverse proxy | Ansible/roles/install_nginx/templates/ ([Available NGINX Templates](https://github.com/froyo75/SpREaD/wiki/Ansible-Roles#available-nginx-templates)) |
 | install_redirect_rules       | Install Redirect Rules for Apache2 service ([redirect.rules](https://github.com/0xZDH/redirect.rules)) | Ansible/redirect_rules/                                                                                   |
 | setup_docker_container       | Setup Docker Containers                                                              | Docker/                                                                                                   |
+| remove_ssh_keys | Revoke users' access (using SSH public keys) | Ansible/ssh/quarantine |
 | update                       | Update and Upgrade system
 
 ## Ansible Folders Description
@@ -31,6 +33,7 @@
 | axiom/<ansible_inventory_hostname>            | Contains the Axiom configuration file `axiom.json` to setup a new Axiom controller instance for a specific host                                 |
 | cobaltstrike/<ansible_inventory_hostname>            | Contains the service scripts 
 | brc4/<ansible_inventory_hostname>             | Contains brc4 configuration files including certificates + license file + services scripts for a specific host                                  |
+| havoc/<ansible_inventory_hostname> | Contains havoc C2 configuration files including certificates + license file + services scripts for a specific host |
 | certs/<server_domain>                         | Contains private keys and certificates in PEM format for a specific domain                                                                      |
 | clonesite/<server_domain>                     | Contains the clonesite HTML files and folders for a specific domain                                                                             |
 | dkim/<server_domain>                          | Contain the DKIM key for a specific domain                                                                                                      |
@@ -47,21 +50,26 @@
 | init-clonesite.yml                            | Ansible playbook for deploying a new clonesite                                                                                                  |
 | init-c2proxy.yml                              | Ansible playbook for deploying a new C2Proxy                                                                                                    |
 | init-c2server.yml                                   | Ansible playbook for deploying a new C2 server                                                                                                         |
-| init-evilginx2.yml                            | Ansible playbook for deploying a new Evilginx2 server                                                                                           |
 | init-gophish.yml                              | Ansible playbook for deploying a new Gophish server                                                                                             |
 | init-mailu.yml                              | Ansible playbook for deploying a new Mailu server                                                                                             |
+| init-nextcloud.yml | Ansible playbook for deploying a new NextCloud server |
+| init-evilginx.yml | Ansible playbook for deploying a new Evilginx3 server |
+| init-evilginx-cdn.yml | Ansible playbook for deploying a new Evilginx3 server with CDN support |
+| revoke-ssh-access.yml | Ansible playbook for revoking users' access (using SSH public keys) |
 
 ## Available Service Type
 | Name      | Specific Options/Modes   |
 | --------- | ------------------ |
 | c2server      | ratel or boomerang (brc4) |
-| clonesite | N/A                |
-| evilginx2 | N/A                |
-| gophish   | N/A                |
-| mailu          |      dkim selector + key              |
-| website   | N/A                |
 | c2proxy   | N/A                |
 | axiom     | N/A                |
+| clonesite | N/A                |
+| evilginx | N/A |
+| evilginx-cdn | CDN endpoint names |
+| gophish   | N/A                |
+| mailu          |      dkim selector + key              |
+| nextcloud | N/A |
+
 
 ## Available DNS Templates using Gandi's APIs
 | Template Path                                                       | Description                                               |
@@ -76,6 +84,14 @@
 | Ansible/roles/install_apache2/templates/c2proxy-https.j2 | C2Proxy configuration with Let's Encrypt + dynamic redirect rules |
 | Ansible/roles/install_apache2/templates/default-https.j2 | Standard HTTPS server configuration with Let's Encrypt            |
 | Ansible/roles/install_apache2/templates/default-http.j2  | Standard HTTP server configuration                                |
+
+## Available NGINX Templates
+
+| Template Path                                            | Description                                                       |
+| -------------------------------------------------------- | ----------------------------------------------------------------- |
+| Ansible/roles/install_nginx/templates/default.j2 | Default HTTP/HTTPS template configuration |
+| Ansible/roles/install_nginx/templates/evilginx-cdn.j2 | HTTP/HTTPS template configuration for Evilginx3 with CDN support |
+| Ansible/roles/install_nginx/templates/nginx.conf.j2 | NGINX server configuration |
 
 ## Additional Scripts
 | Path                                                             | Description                                                                                                                  |
