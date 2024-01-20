@@ -28,13 +28,14 @@ AZ_REPO=$(lsb_release -cs) echo "deb [arch=amd64] https://packages.microsoft.com
 sudo apt-get update && sudo apt-get install azure-cli
 ```
 
+> [!NOTE]
+> Ansible is **agentless**, using SSH to push changes from a single source to multiple remote resources.
+
 ## Generate an SSH Key Pair
 
 An SSH key pair need to be defined to allow Ansible to connect to the target hosts and configure the new VPS instance. 
 
-***<u>Quick reminder :</u> Ansible is "agentless", using SSH to push changes from a single source to multiple remote resources***
-
-This key pair can be stored on "***./Ansible/.ssh***" folder for simplicity but need to be defined in "***Terraform/infra.env***" file using "***TF_VAR_do_ssh_public_key***" and "***TF_VAR_do_ssh_private_key***" variables.
+This key pair can be stored on `./Ansible/.ssh` folder for simplicity but need to be defined in `Terraform/infra.env` file using `TF_VAR_do_ssh_public_key` and `TF_VAR_do_ssh_private_key` variables.
 
 **Create a new SSH key pair with ed25519 algorithm**
 ```shell
@@ -43,7 +44,7 @@ ssh-keygen -t ed25519 -C "rtops@example.com" -f ./Ansible/.ssh/id_rtops
 
 ## Setup environment variables
 
-All API tokens and global variables need to be stored in "***Terraform/infra.env***" file.
+All API tokens and global variables need to be stored in `Terraform/infra.env` file.
 
 ```shell
 TF_VAR_ansible_path=../../../Ansible
@@ -63,40 +64,333 @@ TF_VAR_mailgun_token=<API key Mailgun)>
 TF_VAR_op_name=rtops
 #TF_LOG=debug
 ```
+## Grant new users access to the infrastructure
 
-## Build a new infrastructure (for a given provider)
+When deploying a new instance, the SSH server configuration is applied using the Ansible role `harden_sshd` with the default template `sshd_config.j2`. All SSH public keys (for public key authentication) defined in the `Ansible/ssh/<op_name>` folder will be automatically added to the `authorized_keys` file for the specified user `ansible_user`.
 
-**Switch to a given provider folder (e.g. aws)**
+To grant new users access to the instances, a new subfolder needs to be created in the `Ansible/ssh/<op_name>` folder, and the path needs to be defined in the provided Terraform template (.tfvars file) as `vps_ssh_authorized_keys_folder`.
+
+**Example**
 ```shell
-cd aws
+Ansible/ssh/rtX:
+id_rt_toto.pub
+id_rt_tata.pub
 ```
 
-**Create a new folder (e.g. rtest)**
+> [!NOTE]
+> Specific authorized key options can be defined for all users using the **vps_authorized_key_options** variable within the Terraform template.
+
+**axiom.tfvars**
 ```shell
-mkdir rtest
+[...]
+vps_ssh_authorized_keys_folder = "./ssh/rtops"
+vps_authorized_key_options = "no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-user-rc,from=\"0.0.0.0/0\""
+[...]
 ```
 
-**Copy the folder structure as follows to keep the necessary files untouched (*-P option no-dereference, preserve links*)**
+## Revoking users' access to the infrastructure
+
+Access to a specific or multiple instances can be revoked using the Ansible playbook `revoke-ssh-access.yml` by providing a list of SSH public keys stored in the `Ansible/ssh/quarantine` folder as follows:
+
 ```shell
-cp -P sample/* rtest/
+$ ls -1 Ansible/ssh/quarantine/
+id_rto1.pub
+id_rto2.pub
+id_rto3.pub
 ```
 
-**Change to the new project directory**
+## Setup a new infrastructure (for a given provider)
+
+The `createNewTerraInfra.sh` script is designed to simplify the creation of a new infrastructure project folder.
+
 ```shell
-cd rtest/
+Usage: ./createNewTerraInfra.sh <Operation Name (example:rtX)> <Admin Email Address (example:rtops@example.com)> <Authorized Keys Folder (example:./ssh/rtX)> <Infra Name (example:mycompany)> <Provider Name (aws|digitalocean|azure)> <Service Type 1,Service Type 2,... (example: recon,axiom,simple-smtp,simple-cdn,evilginx,evilginx-cdn,evilginx-cdn-adfs,nextcloud,mailu,gophish,c2proxy,clonesite,brc4,cs,havoc)> [global infra env variables file path (default: Terraform/infra.env)]
 ```
 
-**Create a variables definitions file to declare a new infrastructure as code**
-*The existing "sample.tfvars" file can be modified directly to create your custom infrastructure*
+Once the new project folder is created successfully, simply modify the template variables (in the `<vps_service_type>.tfvars` file) according to your needs and run the `init-infra.sh` script to deploy your new infrastructure.
+
+**Run the "*init-infra.sh*" bash script to deploy/or destroy the infrastructure**
 ```shell
-mv sample.tfvars rtest.tfvars
-nano rtest.tfvars
+./init-infra.sh recon.tfvars <deploy|destroy>
 ```
 
-**Run the "*init-infra.sh*" bash script to deploy/or destroy the custom infrastructure**
+> [!WARNING]
+> Several services need to be configured before deploying. Refer to the table below.
+
+| Service name  | Configuration required | Ansible Playbook |
+| --------- | ------------------------- | ------------------------- |
+| brc4  | yes | init-c2server.yml |
+| cs (Cobalt Strike)  | yes | init-c2server.yml |
+| havoc  | yes | init-c2server.yml |
+| evilginx | yes | init-evilginx.yml |
+| evilginx-cdn  | yes | init-evilginx-cdn.yml |
+| mailu  | yes | init-mailu.yml |
+| gophish | no | init-gophish.yml |
+| clonesite  | yes | init-clonesite.yml |
+| c2proxy  | yes | init-c2proxy.yml |
+| axiom | yes | init-axiom.yml |
+| recon | no | no |
+
+> [!NOTE]
+> The **vps_volume_size variable** sets the root block device size of the instance in gibibytes (GiB). Use **-1** for the default size (8GiB).
+
+### Iptables rules configuration
+
+When deploying a new instance, several rules are automatically applied using the Ansible role `harden_iptables`. The `Ansible/iptables/<vps_service_type>` folder contains a list of iptables rules configuration `rules.v4` for a specific service type (e.g brc4 or clonesite or evilginx2 or gophish or website). 
+
+To define a new custom iptables rules configuration for a specific host, simply create a new subfolder in `Ansible/iptables/<vps_service_type>/` with the instance name given in the `<vps_service_type>.tfvars` template file. Then, create/copy your own `rules.v4` iptables rule configuration.
+
+**Example**
 ```shell
-./init-infra.sh rtest.tfvars <deploy|destroy>
+$ mkdir Ansible/iptables/axiom/rtX-axiom
+$ cp rules.v4 Ansible/iptables/axiom/rtX-axiom
 ```
+
+> [!TIP]
+> Various samples of **rules.v4** iptables rule configurations are available in **Ansible/iptables/<vps_service_type>** folder.
+
+> [!NOTE]
+> If no iptables rules are provided, the default rules located in **Ansible/iptables/<vps_service_type>/rules.v4** will be used instead for the corresponding service type (e.g. c2proxy, c2server, clonesite, evilginx2, gophish, mailu, axiom, recon or website).
+
+### Configuring a new Axiom controller
+
+To set up a new Axiom instance, you need to create a new Axiom profile and add it to the Ansible folder: `Ansible/axiom/<ansible_inventory_hostname>`. If no profile is found, the configuration file `Ansible/axiom/default.json` will be used instead.
+
+> [!IMPORTANT]
+> When deploying a new Axiom instance, a new base images/snapshot will be created according to the Axiom configuration (Ansible/axiom/default.json) provided. Don't forget to remove the associated Axiom images/snapshot before destroying the Axiom instance using the **axiom_aws_cleanup.sh** script, which is available in the home folder on the Axiom instance or at **Ansible/roles/install_axiom/files/axiom_aws_cleanup.sh**.
+
+> [!TIP]
+> A **recon_axiom.sh** script is available in the home folder on the Axiom instance to automate the process of reconnaissance and information gathering. It provides various techniques: passive/active subdomain enumeration, ports scanning, screenshots, nuclei scans, Fetch known URLs etc.
+
+### Configuring a new Evilginx instance
+
+To deploy a new Evilginx instance, the glue record option need to be set to true as follows:
+
+**evilginx-cdn.tfvars**
+```shell
+vps_glue_record = true
+```
+
+Glue records will be automatically configured for the given domain using the `vps_domain` variable within the provided registrar (Gandi.net) with the Ansible role `configure_gandi_glue_records`.
+
+> [!NOTE]
+> A glue record provides the IP address of a nameserver so that the domain can be resolved in the case where the name server is hosted at the same domain as the domain name itself. Setting up custom nameservers involves configuring glue records with the domain registrar.
+
+> [!IMPORTANT]
+> A new base domain need to be set using the **vps_glue_record** variable  for Evilginx
+
+### Configuring CDN endpoints for Evilginx instances
+
+When deploying a new Evilginx instance with CDN support, the CDN endpoint names need to be declared in the `<vps_service_type>.tfvars` template file as follows:
+
+**evilginx-cdn.tfvars**
+```shell
+vps_cdn_endpoints = "app-login.azureedge.net app-www.azureedge.net app-aadcdn.azureedge.net"
+```
+
+- A new DNS A record using Gandi's APIs will be automatically configured for the given domain using the `vps_domain` variable with the Ansible role `configure_gandi_dns_records`. 
+- A new Let's Encrypt SSL/TLS certificate will also be deployed using the certbot utility with the Ansible role `configure_letsencrypt`.
+
+> [!IMPORTANT]
+> The **phish_sub** parameters in the provided phislets **Docker/evilginx-cdn/app/phishlets/adfs.yaml** or **Docker/evilginx-cdn/app/phishlets/o365.yaml** are set with default endpoint names; don't forget to modify them according to your configuration.
+
+> [!IMPORTANT]
+> The glue record option need to be set to false **vps_glue_record = false**
+
+> [!NOTE]
+> When no **vps_dns_template** is defined, the default DNS template **default-a.j2** will be automatically used by the the Ansible role `configure_gandi_dns_records`.
+
+### Deploying a new Clonesite
+
+When deploying a new Clonesite instance, a new website will be set up with the Ansible role `install_clonesite`. The `Ansible/clonesite/<server_domain>` folder contains all HTML files and folders for a specific domain.
+
+To define a new Clonesite for a specific domain, simply create a new subfolder in `Ansible/clonesite/` with the domain name `vps_domain` given in the `<vps_service_type>.tfvars` template file. Then, copy your web root folder into it.
+
+**Example**
+```shell
+$ mkdir Ansible/clonesite/toto.com
+$ cp -r <toto.com_html_folder> Ansible/clonesite/toto.com
+```
+
+- A new DNS A record using Gandi's APIs will be automatically configured for the given domain using the `vps_domain` variable with the Ansible role `configure_gandi_dns_records`. 
+- A new Let's Encrypt SSL/TLS certificate will also be deployed using the certbot utility with the Ansible role `configure_letsencrypt`.
+
+> [!IMPORTANT]
+> The glue record option need to be set to false **vps_glue_record = false**
+
+> [!NOTE]
+> **index.html** or **index.htm** is always the main file. All html files and folders will be copied into the default **/var/www/html/** folder.
+
+> [!NOTE]
+> When no **vps_dns_template** is defined, the default DNS template **default-a.j2** will be automatically used by the the Ansible role `configure_gandi_dns_records`.
+
+### Setup redirect rules
+
+Redirect rules are automatically deployed when invoking the Ansible role `install_redirect_rules`. The `Ansible/redirect_rules/<c2proxy|clonesite|gophish>` folders contains a list of redirect rules configuration `redirect.rules` for a specific service type (e.g c2proxy or clonesite or gophish).
+
+To define a new custom redirect rules configuration for a specific domain, simply create a new subfolder in `Ansible/redirect_rules/<c2proxy|clonesite|gophish>/` with the domain name `vps_domain` given in the `<vps_service_type>.tfvars` template file. Then, create/copy your own `redirect.rules` redirect rule configuration.
+
+**Example**
+```shell
+$ mkdir Ansible/redirect_rules/c2proxy/toto.com
+$ cp redirect.rules Ansible/redirect_rules/toto.com
+```
+
+> [!IMPORTANT]
+> Dynamic redirect rules work with the Apache2 service only.
+
+### Setup a new C2 server
+
+To deploy a new C2 server, a new subfolder need to be created in `Ansible/<havoc|cobaltstrike|brc4>/` with the instance name given in the `<C2_Name>.tfvars` template file.
+
+**Example**
+```shell
+$ mkdir Ansible/havoc/rtX-c2server-havoc
+$ cp havoc.sh Ansible/havoc/rtX-c2server-havoc
+```
+
+Each new C2 folder should contain a specific service script to run the C2 server as a service
+
+| C2 Name   | C2 Service Script |
+| --------- | ------------------------- |
+| Havoc  | havoc.sh |
+| BRC4 | brc4-boomerang.sh or brc4-ratel.sh |
+| Cobalt Strike | cs.sh |
+
+> [!NOTE]
+> Samples of C2 profiles and service scripts are available in **Ansible/<havoc|cs|brc4>/vps_test** folder.
+
+The C2 framework type and mode (if available) need to be declared in the `<C2_Name>.tfvars` template file as follows:
+
+**brc4.tfvars**
+```shell
+vps_c2_framework = "brc4"
+vps_c2_mode = "ratel"
+
+#OR
+
+vps_c2_framework = "brc4"
+vps_c2_mode = "boomerang"
+```
+
+**cs.tfvars**
+```shell
+vps_c2_framework = "cobaltstrike"
+vps_c2_mode = ""
+```
+
+**havoc.tfvars**
+```shell
+vps_c2_framework = "havoc"
+vps_c2_mode = ""
+```
+#### BRC4
+
+When deploying a new BRC4 server, the Ansible role `install_brc4` will automatically copy the brc4 server files (extract version of [bruteratel.tar.gz](https://bruteratel.com/tabs/download/)) from the `Ansible/install_brc4/files/` folder. It will also copy the C2 profiles and service scripts from the `Ansible/brc4/<brc4 c2 name>/` folder.
+
+**Example**
+```shell
+$ ls Ansible/brc4/<brc4 c2 name>/
+.brauth
+brc4-boomerang.sh
+brc4-ratel.sh
+c4profile.conf
+cert.pem
+key.pem
+```
+
+> [!NOTE]
+> Use the **updateBRC4Role.sh** script to automatically update the Ansible **install_brc4** role for provisioning a new version of BRC4 framework
+
+#### Cobalt Strike
+
+When deploying a new Cobalt Strike team server, the Ansible role `install_cobaltstrike` will automatically unzip the `Ansible/install_cobaltstrike/files/cs.zip` archive and install the 
+`Ansible/cobaltstrike/<cobaltstrike c2 name>/cs.sh` as a service.
+
+> [!IMPORTANT]
+> The `Ansible/install_cobaltstrike/files/cs.zip` archive contains the 'cobaltstrike.zip' file, including the team server, certificates, license file, and configuration files.
+
+#### Havoc
+
+When deploying a new Havoc team server, the Ansible role `install_havoc` will automatically install the latest available version of the Havoc framework and copy the C2 profiles and service scripts from the `Ansible/havoc/<havoc c2 name>/` folder.
+
+**Example**
+```shell
+$ ls Ansible/havoc/rtX-c2server-havoc
+havoc.sh
+havoc.yaotl
+http_smb.yaotl
+webhook_example.yaotl
+```
+
+### Setup a new Docker service
+
+When deploying a new Docker service, the Ansible role `setup_docker_container` will automatically set up and configure a new service container. By default, the `Docker/<vps_service_type>` will be used with the corresponding service type.
+
+To define a custom Docker service, simply create a new subfolder in `Docker/` with the instance name given in the `<vps_service_type>.tfvars` template file. 
+
+**Example**
+```shell
+$ mkdir Docker/rtX-axiom
+$ cp -r Docker/evilginx Docker/evilginx/rtX-axiom
+```
+#### Setup a new NextCloud server
+
+A new NextCloud server can be setup using the Ansible playbook `init-nextcloud.yml`.
+
+> [!NOTE]
+> The **nextcloud.env** file stored in **Docker/nextcloud** folder can be used to customize the NextCloud container.
+
+#### Setup a new Mailu server
+
+A new Mailu server can be set up using the Ansible playbook `init-mailu.yml`. To properly configure the SMTP server, a DKIM key is required. The `Ansible/dkim/genDKIMKeys.sh` script can be used to generate a new DKIM key pair for a specific domain and a given key size. Once generated, the DKIM key must be copied to the 'Ansible/dkim/<vps_domain>' folder and renamed as '{{ vps_domain }}.dkim.key'.
+
+The following variables can be used to set up a Gandi.net SMTP configuration:
+
+**mailu.tfvars**
+```shell
+vps_domain                     = "toto.com"
+vps_dns_provider               = "gandi"
+vps_glue_record                = false
+vps_dns_template               = "default-smtp"
+vps_smtp_dkim_domain_key       = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3IHsiMSxb9EDgNlYDUlH"
+vps_smtp_dkim_selector         = "dkim"
+```
+#### Setup a new Gophish server
+
+A new Gophish server can be setup using the Ansible playbook `init-gophish.yml`.
+
+> [!note]- The **gophish.env** file stored in **Docker/gophish** folder contains the environment variables that override the Gophish settings on the "config.json" file.
+
+The following variables can be used to set up a Gandi.net SMTP configuration:
+
+**gophish.tfvars**
+```shell
+vps_domain                     = "toto.com"
+vps_dns_provider               = "gandi"
+vps_glue_record                = false
+vps_dns_template               = "default-smtp"
+vps_smtp_dkim_domain_key       = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3IHsiMSxb9EDgNlYDUlH"
+vps_smtp_dkim_selector         = "dkim"
+```
+
+To setup a Mailgun SMTP configuration:
+
+**gophish.tfvars**
+```shell
+vps_domain                     = "toto.com"
+vps_dns_provider               = "gandi"
+vps_glue_record                = false
+vps_dns_template               = "mailgun-eu"
+vps_smtp_dkim_domain_key       = "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3IHsiMSxb9EDgNlYDUlH"
+vps_smtp_dkim_selector         = "mx"
+```
+
+> [!IMPORTANT]
+> To set up a new Gophish service, dynamic redirect rules are required (refer to [Setup redirect rules](#setup-redirect-rules)).
+
+> [!IMPORTANT]
+> To properly set up the SMTP configuration, a DKIM key is required. The **Ansible/dkim/genDKIMKeys.sh** can be used to generate a new DKIM key pair for a specific domain and a given key size.
 
 ## Configure a specific target using Ansible
 
