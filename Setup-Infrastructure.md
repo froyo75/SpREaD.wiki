@@ -360,7 +360,8 @@ vps_smtp_dkim_selector         = "dkim"
 
 A new Gophish server can be setup using the Ansible playbook `init-gophish.yml`.
 
-> [!note]- The **gophish.env** file stored in **Docker/gophish** folder contains the environment variables that override the Gophish settings on the "config.json" file.
+> [!NOTE]
+> The **gophish.env** file stored in **Docker/gophish** folder contains the environment variables that override the Gophish settings on the "config.json" file.
 
 The following variables can be used to set up a Gandi.net SMTP configuration:
 
