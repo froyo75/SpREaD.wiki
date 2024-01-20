@@ -8,21 +8,23 @@
 
 **Terraform Scripts Description**
 
-Each Terraform project folder (***aws/azure/digitalocean/mailgun***) contains a "***Sample***" folder to quickly help create and build a new infrastructure for a given provider.
-
-> Terraform will store the infrastructure and configuration state locally in a file named "***terraform.tfstate***" to keep track of metadata and changes. Any Terraform operations expect to be invoked from the working directory that contains configuration files.  Terraform will generate an execution plan describing what it will do to reach the desired state, and then executes it to build the described infrastructure. As the configuration changes, Terraform is able to determine what changed and create incremental execution plans which can be applied.
+> [!IMPORTANT]
+> Terraform will store the infrastructure and configuration state locally in a file named ***terraform.tfstate*** to keep track of metadata and changes. Any Terraform operations expect to be invoked from the working directory that contains configuration files.  Terraform will generate an execution plan describing what it will do to reach the desired state, and then executes it to build the described infrastructure. As the configuration changes, Terraform is able to determine what changed and create incremental execution plans which can be applied.
 
 ## AWS
 **AWS Folders Description**
 | Name             | Description                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | sample           | Contains a set of configuration files to quickly help create and build a new AWS infrastructure                                                                       |
-| cs.tfvars      | Variable definitions for deploying one or multiple Cobalt Strike servers                                                                                                                 |
+| cs.tfvars      | Variable definitions for deploying one or multiple Cobalt Strike team servers                                                                                                                |
 | brc4.tfvars      | Variable definitions for deploying one or multiple BRC4 servers                                                                                                                 |
+| havoc.tfvars | Variable definitions for deploying one or multiple Havoc team servers |
 | c2proxy.tfvars   | Variable definitions for deploying one or multiple C2Proxies                                                                                                                    |
 | clonesite.tfvars | Variable definitions for deploying one or multiple Clonesites                                                                                                                   |
-| evilginx2.tfvars | Variable definitions for deploying one or multiple Evilginx2 servers                                                                                                            |
 | gophish.tfvars   | Variable definitions for deploying one or multiple Gophish servers                                                                                                              |
+| nextcloud.tfvars | Variable definitions for deploying one or multiple NextCloud servers |
+| evilginx.tfvars | Variable definitions for deploying one or multiple Evilginx servers |
+| evilginx-cdn.tfvars | Variable definitions for deploying one or multiple Evilginx servers with CDN support |
 | recon.tfvars     | Variable definitions for deploying one or multiple manual Recon or Axiom servers                                                                                                         |
 | hosts.tpl        | Template to automatically fill up the Ansible inventory file for a given "op_name" (aka operation name)                                                                         |
 | host_vars.tpl    | Template to automatically fill up Ansible host variables                                                                                                                        |
@@ -38,11 +40,13 @@ Each Terraform project folder (***aws/azure/digitalocean/mailgun***) contains a 
 | secgrp-axiom.tf  | Contain firewall rules for axiom servers                                                                       |
 | secgrp-c2proxy.tf      | Contain firewall rules for C2proxy servers                                                            |
 | secgrp-c2server.tf   | Contain firewall rules for C2 servers                                                            |
-| secgrp-clonesite.tf | Contain firewall rules for clonesite servers                                                       |
-| secgrp-evilginx2.tf | Contain firewall rules for Evilginx2 servers                                            |
+| secgrp-clonesite.tf | Contain firewall rules for Clonesite servers                                                       |
 | secgrp-gophish.tf   | Contain firewall rules for Gophish servers                 |
 | secgrp-mailu.tf     | Contain firewall rules for Mailu servers                                                                                                       |
-| secgrp-recon.tf    | Contain firewall rules for recon servers                                                                         |
+| secgrp-nextcloud.tf | Contain firewall rules for NextCloud servers |
+| secgrp-evilginx.tf | Contain firewall rules for Evilginx servers |
+| secgrp-evilginx-cdn.tf | Contain firewall rules for Evilginx servers with CDN support |
+| secgrp-recon.tf    | Contain firewall rules for Recon servers                                                                         |
 
 **Multi-region Deployment on AWS**
 
@@ -64,47 +68,51 @@ aws_region = "stockholm"
 hosts = {
   "rtX-c2proxy-toto-com" = {
     aws_name                       = "toto.com"
-    aws_image                      = "ami-05bfef86a955a699e"
-    aws_type                       = "t3.micro"
+    aws_image                      = "ami-02c68996dd3d909c1"
+    aws_type                       = "t3.small"
     aws_environment                = "PROD"
-    ansible_user                   = "root"
+    ansible_user                   = "admin"
     ansible_port                   = 22
     vps_ssh_authorized_keys_folder = "./ssh/rtops"
     vps_authorized_key_options     = "no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-user-rc,from=\"0.0.0.0/0\""
     vps_domain                     = "toto.com"
     vps_sshd_port                  = 2222
     vps_admin_email_address        = "rtops@example.com"
-    vps_timezone                   = "Europe/Paris"
+    vps_timezone                   = "Europe/Stockholm"
     vps_service_type               = "c2proxy"
     vps_dns_provider               = "gandi"
-    vps_glue_record		    = false
+    vps_glue_record                = false
     vps_dns_template               = "default-a"
     vps_smtp_dkim_domain_key       = ""
     vps_smtp_dkim_selector         = ""
+    vps_cdn_endpoints              = ""
     vps_c2_mode                    = ""
     vps_c2_framework               = ""
+    vps_volume_size                = 25
   },
   "rtX-c2proxy-tata-com" = {
     aws_name                       = "tata.com"
-    aws_image                      = "ami-05bfef86a955a699e"
-    aws_type                       = "t3.micro"
+    aws_image                      = "ami-02c68996dd3d909c1"
+    aws_type                       = "t3.small"
     aws_environment                = "PROD"
-    ansible_user                   = "root"
+    ansible_user                   = "admin"
     ansible_port                   = 22
     vps_ssh_authorized_keys_folder = "./ssh/rtops"
     vps_authorized_key_options     = "no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-user-rc,from=\"0.0.0.0/0\""
     vps_domain                     = "tata.com"
     vps_sshd_port                  = 2222
     vps_admin_email_address        = "rtops@example.com"
-    vps_timezone                   = "Europe/Paris"
+    vps_timezone                   = "Europe/Stockholm"
     vps_service_type               = "c2proxy"
     vps_dns_provider               = "gandi"
-    vps_glue_record		   = false
+    vps_glue_record                = false
     vps_dns_template               = "default-a"
     vps_smtp_dkim_domain_key       = ""
     vps_smtp_dkim_selector         = ""
+    vps_cdn_endpoints              = ""
     vps_c2_mode                    = ""
     vps_c2_framework               = ""
+    vps_volume_size                = 25
   }
 }
 ```
@@ -114,12 +122,15 @@ hosts = {
 | Name             | Description                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | sample           | Contains a set of configuration files to quickly help create and build a new Digital Ocean infrastructure                                                                       |
-| cs.tfvars      | Variable definitions for deploying one or multiple Cobalt Strike servers                                                                                                                 |
+| cs.tfvars      | Variable definitions for deploying one or multiple Cobalt Strike team servers                                                                                                                |
 | brc4.tfvars      | Variable definitions for deploying one or multiple BRC4 servers                                                                                                                 |
+| havoc.tfvars | Variable definitions for deploying one or multiple Havoc team servers |
 | c2proxy.tfvars   | Variable definitions for deploying one or multiple C2Proxies                                                                                                                    |
 | clonesite.tfvars | Variable definitions for deploying one or multiple Clonesites                                                                                                                   |
-| evilginx2.tfvars | Variable definitions for deploying one or multiple Evilginx2 servers                                                                                                            |
 | gophish.tfvars   | Variable definitions for deploying one or multiple Gophish servers                                                                                                              |
+| nextcloud.tfvars | Variable definitions for deploying one or multiple NextCloud servers |
+| evilginx.tfvars | Variable definitions for deploying one or multiple Evilginx servers |
+| evilginx-cdn.tfvars | Variable definitions for deploying one or multiple Evilginx servers with CDN support |
 | recon.tfvars     | Variable definitions for deploying one or multiple manual Recon or Axiom servers                                                                                                         |
 | hosts.tpl        | Template to automatically fill up the Ansible inventory file for a given "op_name" (aka operation name)                                                                         |
 | host_vars.tpl    | Template to automatically fill up Ansible host variables                                                                                                                        |
@@ -134,98 +145,57 @@ hosts = {
 op_name = "rtX"
 
 hosts = {
-
-	"c2proxy-toto-com" = {
-
-		do_name = "toto.com"
-
-		do_image = "debian-10-x64"
-
-		do_size = "s-2vcpu-2gb-intel"
-
-		do_region = "ams3"
-
-		ansible_user = "root"
-
-		ansible_port = 22
-
-		vps_ssh_authorized_keys_folder = "./ssh/rtops"
-
-		vps_authorized_key_options = "no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-user-rc,from=\"0.0.0.0/0\""
-
-		vps_domain = "toto.com"
-
-		vps_sshd_port = 2222
-
-		vps_admin_email_address = "rtops@example.com"
-
-		vps_timezone = "Europe/Paris"
-
-		vps_service_type = "c2proxy"
-
-		vps_dns_provider = "gandi"
-
-		vps_glue_record = false
-
-		vps_dns_template = "default-a"
-
-		vps_smtp_dkim_domain_key = ""
-
-		vps_smtp_dkim_selector = ""
-
-		vps_c2_mode = ""
-
-                vps_c2_framework               = ""
-
-	},
-
-	"c2proxy-tata-com" = {
-
-		do_name = "tata.com"
-
-		do_image = "debian-10-x64"
-
-		do_size = "s-2vcpu-2gb-intel"
-
-		do_region = "fra1"
-
-		ansible_user = "root"
-
-		ansible_port = 22
-
-		vps_ssh_authorized_keys_folder = "./ssh/rtops"
-
-		vps_authorized_key_options = "no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-user-rc,from=\"0.0.0.0/0\""
-
-		vps_domain = "tata.com"
-
-		vps_sshd_port = 2222
-
-		vps_admin_email_address = "rtops@example.com"
-
-		vps_timezone = "Europe/Paris"
-
-		vps_service_type = "c2proxy"
-
-		vps_dns_provider = "gandi"
-
-		vps_glue_record = false
-
-		vps_dns_template = "default-a"
-
-		vps_smtp_dkim_domain_key = ""
-
-		vps_smtp_dkim_selector = ""
-
-		vps_c2_mode = ""
-                
-                vps_c2_framework               = ""
-	}
-
+  "rtX-c2proxy-toto-com" = {
+    do_name                        = "toto.com"
+    do_image                       = "debian-10-x64"
+    do_size                        = "s-2vcpu-2gb-intel"
+    do_region                      = "ams3"
+    ansible_user                   = "root"
+    ansible_port                   = 22
+    vps_ssh_authorized_keys_folder = "./ssh/rtops"
+    vps_authorized_key_options     = "no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-user-rc,from=\"0.0.0.0/0\""
+    vps_domain                     = "toto.com"
+    vps_sshd_port                  = 2222
+    vps_admin_email_address        = "rtops@example.com"
+    vps_timezone                   = "Europe/Amsterdam"
+    vps_service_type               = "c2proxy"
+    vps_dns_provider               = "gandi"
+    vps_glue_record                = false
+    vps_dns_template               = "default-a"
+    vps_smtp_dkim_domain_key       = ""
+    vps_smtp_dkim_selector         = ""
+    vps_cdn_endpoints              = ""
+    vps_c2_mode                    = ""
+    vps_c2_framework               = ""
+  },
+  "rtX-c2proxy-tata-com" = {
+    do_name                        = "tata.com"
+    do_image                       = "debian-10-x64"
+    do_size                        = "s-2vcpu-2gb-intel"
+    do_region                      = "fra1"
+    ansible_user                   = "root"
+    ansible_port                   = 22
+    vps_ssh_authorized_keys_folder = "./ssh/rtops"
+    vps_authorized_key_options     = "no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-user-rc,from=\"0.0.0.0/0\""
+    vps_domain                     = "tata.com"
+    vps_sshd_port                  = 2222
+    vps_admin_email_address        = "rtops@example.com"
+    vps_timezone                   = "Europe/Berlin"
+    vps_service_type               = "c2proxy"
+    vps_dns_provider               = "gandi"
+    vps_glue_record                = false
+    vps_dns_template               = "default-a"
+    vps_smtp_dkim_domain_key       = ""
+    vps_smtp_dkim_selector         = ""
+    vps_cdn_endpoints              = ""
+    vps_c2_mode                    = ""
+    vps_c2_framework               = ""
+  }
 }
 ```
 
-***Each variables definitions file (*e.g. cs.tfvars, brc4.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx2.tfvars, gophish.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. c2server, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2 servers etc.***
+> [!TIP]
+> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, axiom.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
 
 ## Azure
 **Azure Folders Description**
@@ -237,10 +207,13 @@ hosts = {
 | outputs.tf    | Contains declarations to display details about CDN Endpoints created                                                                                                            |
 | provider.tf   | Contains provider declarations to configure infrastructure in Microsoft Azure using the Azure Resource Manager API's                                                            |
 | variables.tf  | Contains all available variables to use in a specific ".tfvars" file for the given provider                                                                                     |
+| simple-cdn.tfvars | Variable definitions for deploying one or multiple CDN Endpoints |
+| evilginx-cdn.tfvars | Variable definitions for deploying one or multiple CDN endpoints for Evilginx |
+| evilginx-cdn-adfs.tfvars | Variable definitions for deploying one or multiple CDN Endpoints for Evilginx with ADFS support |
 
 ***"sample/sample.tfvars" file***
 ```shell
-op_name = "rtest1"
+op_name = "rtX"
 
 cdn_profile_name= "rtXCDN"
 
@@ -294,6 +267,7 @@ domains = {
 
 | Name               | Description                                                                                           |
 | ------------------ | ----------------------------------------------------------------------------------------------------- |
+| createNewTerraInfra.sh | Script to automatically create a new C2 infrastructure project folder. |
 | cleanTerraform.sh  | Remove all terraform backup and state files and cached provider plugins and modules.                  |
 | genSSHConfig.sh                   |  Create A SSH Config File `~/.ssh/config` automatically by specifying a Ansible inventory.                                                                                                     |
 | revokeSSHAccess.sh | Script to invoke the `revoke-ssh-access.yml` Ansible playbook.                                         |
