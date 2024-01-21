@@ -129,7 +129,10 @@ Once the new project folder is created successfully, simply modify the template 
 | clonesite  | yes | init-clonesite.yml |
 | c2proxy  | yes | init-c2proxy.yml |
 | axiom | yes | init-axiom.yml |
-| recon | no | no |
+| recon | no | n/a |
+
+> [!NOTE]
+> By default, a recon instance acts as a SOCKS proxy and can be useful for conducting OSINT recon (footprinting, Google Dorking, and deep searching for file metadata, etc.)
 
 > [!NOTE]
 > The **vps_volume_size variable** sets the root block device size of the instance in gibibytes (GiB). Use **-1** for the default size (8GiB).
@@ -202,6 +205,8 @@ vps_cdn_endpoints = "app-login.azureedge.net app-www.azureedge.net app-aadcdn.az
 
 ### Deploying a new Clonesite
 
+A clonesite can be useful for hosting a legitimate website or a clonesite to maintain a good domain reputation. Later, this website can be switched to a c2proxy using the `install_redirect_rules` Ansible role.
+
 When deploying a new Clonesite instance, a new website will be set up with the Ansible role `install_clonesite`. The `Ansible/clonesite/<server_domain>` folder contains all HTML files and folders for a specific domain.
 
 To define a new Clonesite for a specific domain, simply create a new subfolder in `Ansible/clonesite/` with the domain name `vps_domain` given in the `<vps_service_type>.tfvars` template file. Then, copy your web root folder into it.
@@ -235,6 +240,9 @@ To define a new custom redirect rules configuration for a specific domain, simpl
 $ mkdir Ansible/redirect_rules/c2proxy/toto.com
 $ cp redirect.rules Ansible/redirect_rules/toto.com
 ```
+
+> [!NOTE]
+> Redirect rules can be used to set up a c2proxy server using the `init-c2proxy.yml` Ansible playbook.
 
 > [!IMPORTANT]
 > Dynamic redirect rules work with the Apache2 service only.
