@@ -117,6 +117,12 @@ hosts = {
 }
 ```
 
+> [!NOTE]
+> The **vps_volume_size variable** sets the root block device size of the instance in gibibytes (GiB). Use **-1** for the default size (8GiB).
+
+> [!TIP]
+> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, axiom.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
+
 ## Digital Ocean
 **Digital Ocean Folders Description**
 | Name             | Description                                                                                                                                                                     |
