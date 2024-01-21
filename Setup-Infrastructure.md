@@ -132,7 +132,7 @@ Once the new project folder is created successfully, simply modify the template 
 | recon | no | n/a |
 
 > [!NOTE]
-> By default, a recon instance acts as a SOCKS proxy and can be useful for conducting OSINT recon (footprinting, Google Dorking, and deep searching for file metadata, etc.)
+> By default, a recon service acts as a SOCKS proxy and can be useful for conducting OSINT recon (footprinting, Google Dorking, and deep searching for file metadata, etc.)
 
 > [!NOTE]
 > The **vps_volume_size variable** sets the root block device size of the instance in gibibytes (GiB). Use **-1** for the default size (8GiB).
