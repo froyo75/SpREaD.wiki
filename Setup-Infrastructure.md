@@ -134,9 +134,6 @@ Once the new project folder is created successfully, simply modify the template 
 > [!NOTE]
 > By default, a recon service acts as a SOCKS proxy and can be useful for conducting OSINT recon (footprinting, Google Dorking, and deep searching for file metadata, etc.)
 
-> [!NOTE]
-> The **vps_volume_size variable** sets the root block device size of the instance in gibibytes (GiB). Use **-1** for the default size (8GiB).
-
 ### Iptables rules configuration
 
 When deploying a new instance, several rules are automatically applied using the Ansible role `harden_iptables`. The `Ansible/iptables/<vps_service_type>` folder contains a list of iptables rules configuration `rules.v4` for a specific service type (e.g brc4 or clonesite or evilginx2 or gophish or website). 
