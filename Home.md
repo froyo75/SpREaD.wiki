@@ -5,7 +5,7 @@ SpREaD is a framework for building a Red Team infrastructure in an automated way
 
 ## Example of C2 infrastructure
 
-<img src="https://github.com/froyo75/SpREaD/blob/a22aac7101f5a142831d929374d1ad7dbc162008/images/schema.png" width="950px">
+<img src="https://github.com/froyo75/SpREaD/blob/23c2fb5e71a88eee20986131266cbda20aad3ae0/images/schema.png" width="950px">
 
 ## Features
 - Configure a new EC2 instance using AWS with Terraform
