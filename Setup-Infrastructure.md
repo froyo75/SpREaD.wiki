@@ -205,7 +205,7 @@ vps_cdn_endpoints = "app-login.azureedge.net app-www.azureedge.net app-aadcdn.az
 
 ### Deploying a new Clonesite
 
-A clonesite can be useful for hosting a legitimate website or a clonesite to maintain a good domain reputation. Later, this website can be switched to a c2proxy using the `install_redirect_rules` Ansible role.
+A clonesite can be useful for hosting a legitimate website or a clonesite to maintain a good domain reputation. Later, this website can be switched to a c2proxy using the `init-c2proxy.yml` Ansible playbook.
 
 When deploying a new Clonesite instance, a new website will be set up with the Ansible role `install_clonesite`. The `Ansible/clonesite/<server_domain>` folder contains all HTML files and folders for a specific domain.
 
