@@ -1,10 +1,10 @@
 # Available Terraform Projects
 | Name         | Description                                                        |
 | ------------ | ------------------------------------------------------------------ |
-| azure        | Create new CDN endpoints with Azure                                |
-| aws          | Create, Install and Configure EC2 instances using Ansible          |
-| digitalocean | Create, Install and Configure Digital Ocean droplets using Ansible |
-| mailgun      | Create a new Mailgun domain                                        |
+| [azure](#azure)        | Create new CDN endpoints with Azure                                |
+| [aws](#aws)          | Create, Install and Configure EC2 instances using Ansible          |
+| [digitalocean](#digital-ocean) | Create, Install and Configure Digital Ocean droplets using Ansible |
+| [mailgun](#mailgun)     | Create a new Mailgun domain                                        |
 
 **Terraform Scripts Description**
 
