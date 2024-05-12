@@ -20,6 +20,7 @@ SpREaD is a framework for building a Red Team infrastructure in an automated way
 - Configure DNS Glue records (+ SMTP templates) using Gandi's APIs
 - Setup a new [Evilginx3](https://github.com/kgretzky/evilginx2) Docker Container
 - Setup a new [Evilginx3](https://github.com/kgretzky/evilginx2) Docker Container with CDN support
+- Setup a new [Gophish](https://github.com/kgretzky/gophish) Docker Container with Evilginx support
 - Setup a new [Gophish](https://github.com/gophish/gophish) Docker Container
 - Setup a new [Mailu](https://github.com/Mailu/Mailu) Docker Container
 - Setup a new [NextCloud](https://github.com/nextcloud) Docker Container
@@ -50,6 +51,7 @@ SpREaD is a framework for building a Red Team infrastructure in an automated way
 |:--------------------:|:---------:|:----------------:|
 | <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/evilginx2.png" width="70px"> | Evilginx3 | Docker/evilginx |
 |  <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/gophish.png" width="50px">  |  Gophish  |  Docker/gophish  |
+|  <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/gophish.png" width="50px">  |  Gophish-Evilginx (integration only)  |  Docker/gophish-evilginx  |
 |  <img src="https://github.com/froyo75/SpREaD/blob/f4642984e2c8217a005883cc0826f04a07c7e0a8/images/mailu.png" width="70px">  |  Mailu  |  Docker/mailu  |
 |  <img src="https://github.com/froyo75/SpREaD/blob/25ac37589e5f09c58a6b65a3916d2b682ca40a76/images/nextcloud.png" width="60px">  |  NextCloud  |  Docker/nextcloud  |
 
