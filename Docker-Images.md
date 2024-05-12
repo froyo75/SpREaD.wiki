@@ -107,6 +107,16 @@ docker exec -it gophish /bin/bash
 docker compose logs
 ```
 
+## Gophish-Evilginx
+
+> [!NOTE]
+> This version is a fork of the original [Gophish](https://github.com/froyo75/SpREaD/wiki/Docker-Images#gophish) version with [Evilginx integration](https://github.com/kgretzky/gophish).
+
+***This container also runs a customized version of Gophish without any IOCs or signatures, along with a custom 404 page.***
+
+> [!WARNING]
+> For compatibility reasons, the modified version of the "phish.go" file has been removed.
+
 ## Mailu
 [Mailu](https://mailu.io/) is a simple yet full-featured mail server as a set of Docker images. It is free software (both as in free beer and as in free speech), open to suggestions and external contributions. The project aims at providing people with an easily setup, easily maintained and full-featured mail server while not shipping proprietary software nor unrelated features often found in popular groupware.
 
