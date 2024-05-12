@@ -51,6 +51,7 @@
 | init-c2proxy.yml                              | Ansible playbook for deploying a new C2Proxy                                                                                                    |
 | init-c2server.yml                                   | Ansible playbook for deploying a new C2 server                                                                                                         |
 | init-gophish.yml                              | Ansible playbook for deploying a new Gophish server                                                                                             |
+| init-gophish-evilginx.yml                             | Ansible playbook for deploying a new Gophish server with Evilginx support                                                                                             |
 | init-mailu.yml                              | Ansible playbook for deploying a new Mailu server                                                                                             |
 | init-nextcloud.yml | Ansible playbook for deploying a new NextCloud server |
 | init-evilginx.yml | Ansible playbook for deploying a new Evilginx server |
@@ -67,6 +68,7 @@
 | evilginx | N/A |
 | evilginx-cdn | CDN endpoint names |
 | gophish   | N/A                |
+| gophish-evilginx   | N/A                |
 | mailu          |      dkim selector + key              |
 | nextcloud | N/A |
 
