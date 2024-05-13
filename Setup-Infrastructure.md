@@ -401,6 +401,61 @@ vps_smtp_dkim_selector         = "mx"
 > [!IMPORTANT]
 > To properly set up the SMTP configuration, a DKIM key is required. The **Ansible/dkim/genDKIMKeys.sh** can be used to generate a new DKIM key pair for a specific domain and a given key size.
 
+#### Setup a new Gophish server with Evilginx support
+
+A new Gophish server with Evilginx support can be setup using the Ansible playbook `init-gophish-evilginx.yml`.
+
+> [!NOTE]
+> Since this version is just a fork of the original [Gophish](https://github.com/gophish/gophish) version with [Evilginx integration](https://github.com/kgretzky/gophish), it can be setup by following the procedure [Gophish](https://github.com/froyo75/SpREaD/wiki/Setup-Infrastructure#setup-a-new-gophish-server).
+
+> [!IMPORTANT]
+> Dynamic redirect rules are not required in this configuration.
+
+The integration has been designed in such a way that [Evilginx will notify Gophish](https://breakdev.org/evilginx-3-3-go-phish/) on the following events:
+
+- A hidden image tracker is triggered when the email is opened. The tracker image is just a lure URL with specific parameters to let Evilginx know it should be used as a tracker.
+- A phishing link is clicked within the email message. The phishing link within the email message sent through Gophish is just the lure URL with embedded parameters.
+- The session is successfully captured with Evilginx. Once Evilginx gathers the credentials and logs the cookies, it will notify Gophish that the data has been submitted.
+
+**To enable Evilginx to communicate with Gophish, the following steps can be followed:**
+
+***Create a new OpenSSH key pair with the Ed25519 algorithm on the Evilginx instance***
+```shell
+evilginx$ ssh-keygen -t ed25519 -f ~/.ssh/id_gophish -C "rtops@evilginx"
+```  
+
+***Add the SSH public key to the authorized_keys file on the Gophish server***
+```shell
+gophish$ cat id_gophish.pub >> ~/.ssh/authorized_keys
+```
+
+***Forward traffic from port 3333 on all interfaces of Evilginx instance to port 3333 on the remote Gophish server***
+```shell
+evilginx$ CurrentDocker0IPV4Address=$(ip addr show docker0 | grep -w inet | awk '{print $2}' | cut -d '/' -f 1) && echo $CurrentDocker0IPV4Address
+```
+
+```shell
+evilginx$ ssh -i ~/.ssh/id_gophish -p 2222 -q -C -n -N -T -f -L $CurrentDocker0IPV4Address:3333:127.0.0.1:3333 username@remote_gophish_server_ip
+```
+
+***Add an iptables rule allowing traffic on port 3333 from the docker0 interface***
+```shell
+sudo iptables -I INPUT 3 -i $(ip link show type bridge | grep -v docker0 | awk -F': ' '{print $2}' | tr -d '\n') -p tcp -m tcp --dport 3333 -j ACCEPT
+```
+
+***Set up Gophish configuration on Evilginx instance***
+```shell
+> config gophish admin_url https://<CurrentDocker0IPV4Address>:3333
+> config gophish api_key <Gophish API KEY>
+#If you do not use a valid TLS certificate for the exposed Gophish instance
+> config gophish insecure true 
+```
+
+***Test if the communication with Gophish works properly***
+```shell
+> config gophish test
+```
+
 ## Configure a specific target using Ansible
 
 **Run a specific playbook `init-vps.yml` against a specific target "vps_test"**
