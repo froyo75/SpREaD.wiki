@@ -43,6 +43,7 @@
 | secgrp-c2server.tf   | Contain firewall rules for C2 servers                                                            |
 | secgrp-clonesite.tf | Contain firewall rules for Clonesite servers                                                       |
 | secgrp-gophish.tf   | Contain firewall rules for Gophish servers                 |
+| secgrp-gophish-evilginx.tf   | Contain firewall rules for Gophish servers with Evilginx support                 |
 | secgrp-mailu.tf     | Contain firewall rules for Mailu servers                                                                                                       |
 | secgrp-nextcloud.tf | Contain firewall rules for NextCloud servers |
 | secgrp-evilginx.tf | Contain firewall rules for Evilginx servers |
