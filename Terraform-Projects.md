@@ -22,6 +22,7 @@
 | c2proxy.tfvars   | Variable definitions for deploying one or multiple C2Proxies                                                                                                                    |
 | clonesite.tfvars | Variable definitions for deploying one or multiple Clonesites                                                                                                                   |
 | gophish.tfvars   | Variable definitions for deploying one or multiple Gophish servers                                                                                                              |
+| gophish-evilginx.tfvars   | Variable definitions for deploying one or multiple Gophish servers with Evilginx support                                                                                                              |
 | nextcloud.tfvars | Variable definitions for deploying one or multiple NextCloud servers |
 | evilginx.tfvars | Variable definitions for deploying one or multiple Evilginx servers |
 | evilginx-cdn.tfvars | Variable definitions for deploying one or multiple Evilginx servers with CDN support |
