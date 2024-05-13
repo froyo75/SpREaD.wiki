@@ -438,7 +438,7 @@ evilginx$ CurrentDocker0IPV4Address=$(ip addr show docker0 | grep -w inet | awk 
 evilginx$ ssh -i ~/.ssh/id_gophish -p 2222 -q -C -n -N -T -f -L $CurrentDocker0IPV4Address:3333:127.0.0.1:3333 username@remote_gophish_server_ip
 ```
 
-***Add an iptables rule allowing traffic on port 3333 from the docker0 interface***
+***Add an iptables rule allowing traffic on port 3333 from the docker bridge interface***
 ```shell
 sudo iptables -I INPUT 3 -i $(ip link show type bridge | grep -v docker0 | awk -F': ' '{print $2}' | tr -d '\n') -p tcp -m tcp --dport 3333 -j ACCEPT
 ```
