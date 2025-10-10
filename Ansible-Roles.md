@@ -17,7 +17,7 @@
 | install_brc4                 | Install and Configure BRC4 server                                                    | Ansible/roles/install_brc4/files/                                                                         |
 | install_cobaltstrike                 | Install and Configure Cobalt Strike team server                                                    | Ansible/roles/install_cobaltstrike/files/ (a 'cs.zip' archive file containing configuration files, profiles, and a license is required)                                                                         |
 | install_havoc | Install and Configure Havoc team server | N/A |
-| install_axiom                             |   Install, setup and configure a new axiom controller                                                                                   |     Ansible/axiom/                                                                                                      |
+| install_ax                             |   Install, setup and configure a new Ax controller                                                                                   |     Ansible/ax/                                                                                                      |
 | install_clonesite            | Install and Configure a clonesite                                                    | Ansible/clonesite/                                                                                        |
 | install_docker               | Install Docker service                                                               | N/A                                                                                                       |
 | install_kernel_headers       | Install Kernel Headers                                                               | N/A                                                                                                       |
@@ -30,7 +30,7 @@
 ## Ansible Folders Description
 | Name                                          | Description                                                                                                                                     |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| axiom/<ansible_inventory_hostname>            | Contains the Axiom configuration file `axiom.json` to setup a new Axiom controller instance for a specific host                                 |
+| ax/<ansible_inventory_hostname>            | Contains the Ax configuration file `axiom.json` to setup a new Ax controller instance for a specific host                                 |
 | cobaltstrike/<ansible_inventory_hostname>            | Contains the service scripts 
 | brc4/<ansible_inventory_hostname>             | Contains brc4 configuration files including certificates + license file + services scripts for a specific host                                  |
 | havoc/<ansible_inventory_hostname> | Contains havoc C2 configuration files including certificates + license file + services scripts for a specific host |
@@ -45,7 +45,7 @@
 | scripts                                       | Contains the backup script used by the `backup_server` role                                                                                     |
 | ssh/<op_name>                                 | Contains all SSH public keys (for public key authentication) that will be added to the "authorized_keys" file for the given user "ansible_user" |
 | ansible.cfg                                   | Contains the Ansible configuration settings                                                                                                     |
-| init-axiom.yml                                              |    Ansible playbook for deploying a new Axiom controller                                                                                                                                             |
+| init-ax.yml                                              |    Ansible playbook for deploying a new Ax controller                                                                                                                                             |
 | init-vps.yml                                  | Ansible playbook for deploying and hardening a new VPS                                                                                          |
 | init-clonesite.yml                            | Ansible playbook for deploying a new clonesite                                                                                                  |
 | init-c2proxy.yml                              | Ansible playbook for deploying a new C2Proxy                                                                                                    |
@@ -63,7 +63,7 @@
 | --------- | ------------------ |
 | c2server      | ratel or boomerang (brc4) |
 | c2proxy   | N/A                |
-| axiom     | N/A                |
+| ax     | N/A                |
 | clonesite | N/A                |
 | evilginx | N/A |
 | evilginx-cdn | CDN endpoint names |
@@ -98,7 +98,7 @@
 ## Additional Scripts
 | Path                                                             | Description                                                                                                                  |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Ansible/roles/install_axiom/files/axiom_aws_cleanup.sh           | Delete the security group and remove the Amazon Machine Image (AMI) associated with the Axiom profile.                    |
-| Ansible/roles/install_axiom/files/fix_aws_axiom_account_setup.sh | Fix AWS Axiom account setup when performing an unattended install, it also add a new security group for Axiom EC2 instances. |
-| Ansible/roles/install_axiom/files/getinfos.sh                                                                 |  Retrieve information from Axiom instances (e.g. Hostname, IP Infos, DNS config etc.).                                                                                                                            |
-| Ansible/roles/install_axiom/files/recon_axiom.sh                    | Automate reconnaissance using a specific Axiom fleet. It uses a lot of techniques (passive/active subdomain enumeration, ports scanning, screenshots, nuclei scans, Fetch known URLs etc...).                                    |
+| Ansible/roles/install_ax/files/axiom_aws_cleanup.sh           | Delete the security group and remove the Amazon Machine Image (AMI) associated with the Ax profile.                    |
+| Ansible/roles/install_ax/files/fix_aws_axiom_account_setup.sh | Fix AWS Ax account setup when performing an unattended install, it also add a new security group for Ax EC2 instances. |
+| Ansible/roles/install_ax/files/getinfos.sh                                                                 |  Retrieve information from Ax instances (e.g. Hostname, IP Infos, DNS config etc.).                                                                                                                            |
+| Ansible/roles/install_ax/files/recon_ax.sh                    | Automate reconnaissance using a specific Ax fleet. It uses a lot of techniques (passive/active subdomain enumeration, ports scanning, screenshots, nuclei scans, Fetch known URLs etc...).                                    |
