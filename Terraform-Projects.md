@@ -26,7 +26,8 @@
 | nextcloud.tfvars | Variable definitions for deploying one or multiple NextCloud servers |
 | evilginx.tfvars | Variable definitions for deploying one or multiple Evilginx servers |
 | evilginx-cdn.tfvars | Variable definitions for deploying one or multiple Evilginx servers with CDN support |
-| recon.tfvars     | Variable definitions for deploying one or multiple manual Recon or Axiom servers                                                                                                         |
+| ax.tfvars     | Variable definitions for deploying one or multiple manual Ax controller servers                                                                                                         |
+| recon.tfvars     | Variable definitions for deploying one or multiple manual Recon servers                                                                                                         |
 | hosts.tpl        | Template to automatically fill up the Ansible inventory file for a given "op_name" (aka operation name)                                                                         |
 | host_vars.tpl    | Template to automatically fill up Ansible host variables                                                                                                                        |
 | init-infra.sh    | Bash script to automatically initialize, evaluate the Terraform configuration and execute the planned changes to each resource using the relevant infrastructure provider's API |
@@ -38,7 +39,7 @@
 **Available Security Groups**
 | Name             | Description                                                                                                                                                                     |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| secgrp-axiom.tf  | Contain firewall rules for axiom servers                                                                       |
+| secgrp-ax.tf  | Contain firewall rules for Ax servers                                                                       |
 | secgrp-c2proxy.tf      | Contain firewall rules for C2proxy servers                                                            |
 | secgrp-c2server.tf   | Contain firewall rules for C2 servers                                                            |
 | secgrp-clonesite.tf | Contain firewall rules for Clonesite servers                                                       |
@@ -123,7 +124,7 @@ hosts = {
 > The **vps_volume_size variable** sets the root block device size of the instance in gibibytes (GiB). Use **-1** for the default size (8GiB).
 
 > [!TIP]
-> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, axiom.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
+> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, ax.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
 
 ## Digital Ocean
 **Digital Ocean Folders Description**
@@ -140,7 +141,8 @@ hosts = {
 | nextcloud.tfvars | Variable definitions for deploying one or multiple NextCloud servers |
 | evilginx.tfvars | Variable definitions for deploying one or multiple Evilginx servers |
 | evilginx-cdn.tfvars | Variable definitions for deploying one or multiple Evilginx servers with CDN support |
-| recon.tfvars     | Variable definitions for deploying one or multiple manual Recon or Axiom servers                                                                                                         |
+| ax.tfvars     | Variable definitions for deploying one or multiple manual Ax controller servers                                                                                                         |
+| recon.tfvars     | Variable definitions for deploying one or multiple manual Recon servers                                                                                                         |
 | hosts.tpl        | Template to automatically fill up the Ansible inventory file for a given "op_name" (aka operation name)                                                                         |
 | host_vars.tpl    | Template to automatically fill up Ansible host variables                                                                                                                        |
 | init-infra.sh    | Bash script to automatically initialize, evaluate the Terraform configuration and execute the planned changes to each resource using the relevant infrastructure provider's API |
@@ -204,7 +206,7 @@ hosts = {
 ```
 
 > [!TIP]
-> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, axiom.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
+> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, ax.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
 
 ## Azure
 **Azure Folders Description**
