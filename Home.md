@@ -5,7 +5,7 @@ SpREaD is a framework for building a Red Team infrastructure in an automated way
 
 ## Example of C2 infrastructure
 
-<img src="https://github.com/froyo75/SpREaD/blob/23c2fb5e71a88eee20986131266cbda20aad3ae0/images/schema.png" width="950px">
+<img src="https://github.com/froyo75/SpREaD/blob/a7cf96d9ca79cc6d39e991d8ef40500e12f0494b/images/schema.png" width="950px">
 
 ## Features
 - Configure a new EC2 instance using AWS with Terraform
@@ -24,7 +24,7 @@ SpREaD is a framework for building a Red Team infrastructure in an automated way
 - Setup a new [Gophish](https://github.com/gophish/gophish) Docker Container
 - Setup a new [Mailu](https://github.com/Mailu/Mailu) Docker Container
 - Setup a new [NextCloud](https://github.com/nextcloud) Docker Container
-- Configure and deploy a new [Axiom](https://github.com/pry0cc/axiom) controller
+- Configure and deploy a new [Ax](https://github.com/attacksurge/ax) controller
 
 ## Supported Cloud Providers
 |        Logo        |   Provider    |   Services   |
@@ -58,4 +58,4 @@ SpREaD is a framework for building a Red Team infrastructure in an automated way
 ## Additional Support
 |       Logo        |  Service   |
 |:-----------------:| --- |
-| <img src="https://github.com/froyo75/SpREaD/blob/af0374d30821ff36740c0ac1f552420b816dc8f5/images/axiom.png" width="350px"> |   Axiom  |
+| <img src="https://github.com/froyo75/SpREaD/blob/a7cf96d9ca79cc6d39e991d8ef40500e12f0494b/images/ax.png" width="350px"> | Ax |
