@@ -80,7 +80,7 @@ id_rt_tata.pub
 > [!NOTE]
 > Specific authorized key options can be defined for all users using the **vps_authorized_key_options** variable within the Terraform template.
 
-**axiom.tfvars**
+**ax.tfvars**
 ```shell
 [...]
 vps_ssh_authorized_keys_folder = "./ssh/rtops"
@@ -104,7 +104,7 @@ id_rto3.pub
 The `createNewTerraInfra.sh` script is designed to simplify the creation of a new infrastructure project folder.
 
 ```shell
-Usage: ./createNewTerraInfra.sh <Operation Name (example:rtX)> <Admin Email Address (example:rtops@example.com)> <Authorized Keys Folder (example:./ssh/rtX)> <Infra Name (example:mycompany)> <Provider Name (aws|digitalocean|azure)> <Service Type 1,Service Type 2,... (example: recon,axiom,simple-smtp,simple-cdn,evilginx,evilginx-cdn,evilginx-cdn-adfs,nextcloud,mailu,gophish,c2proxy,clonesite,brc4,cs,havoc)> [global infra env variables file path (default: Terraform/infra.env)]
+Usage: ./createNewTerraInfra.sh <Operation Name (example:rtX)> <Admin Email Address (example:rtops@example.com)> <Authorized Keys Folder (example:./ssh/rtX)> <Infra Name (example:mycompany)> <Provider Name (aws|digitalocean|azure)> <Service Type 1,Service Type 2,... (example: recon,ax,simple-smtp,simple-cdn,evilginx,evilginx-cdn,evilginx-cdn-adfs,nextcloud,mailu,gophish,c2proxy,clonesite,brc4,cs,havoc)> [global infra env variables file path (default: Terraform/infra.env)]
 ```
 
 Once the new project folder is created successfully, simply modify the template variables (in the `<vps_service_type>.tfvars` file) according to your needs and run the `init-infra.sh` script to deploy your new infrastructure.
@@ -128,7 +128,7 @@ Once the new project folder is created successfully, simply modify the template 
 | gophish | no | init-gophish.yml |
 | clonesite  | yes | init-clonesite.yml |
 | c2proxy  | yes | init-c2proxy.yml |
-| axiom | yes | init-axiom.yml |
+| ax | yes | init-ax.yml |
 | recon | no | n/a |
 
 > [!NOTE]
@@ -142,25 +142,25 @@ To define a new custom iptables rules configuration for a specific host, simply 
 
 **Example**
 ```shell
-$ mkdir Ansible/iptables/axiom/rtX-axiom
-$ cp rules.v4 Ansible/iptables/axiom/rtX-axiom
+$ mkdir Ansible/iptables/ax/rtX-ax
+$ cp rules.v4 Ansible/iptables/ax/rtX-ax
 ```
 
 > [!TIP]
 > Various samples of **rules.v4** iptables rule configurations are available in **Ansible/iptables/<vps_service_type>** folder.
 
 > [!NOTE]
-> If no iptables rules are provided, the default rules located in **Ansible/iptables/<vps_service_type>/rules.v4** will be used instead for the corresponding service type (e.g. c2proxy, c2server, clonesite, evilginx2, gophish, mailu, axiom, recon or website).
+> If no iptables rules are provided, the default rules located in **Ansible/iptables/<vps_service_type>/rules.v4** will be used instead for the corresponding service type (e.g. c2proxy, c2server, clonesite, evilginx2, gophish, mailu, ax, recon or website).
 
-### Configuring a new Axiom controller
+### Configuring a new Ax controller
 
-To set up a new Axiom instance, you need to create a new Axiom profile and add it to the Ansible folder: `Ansible/axiom/<ansible_inventory_hostname>`. If no profile is found, the configuration file `Ansible/axiom/default.json` will be used instead.
+To set up a new Ax instance, you need to create a new Ax profile and add it to the Ansible folder: `Ansible/ax/<ansible_inventory_hostname>`. If no profile is found, the configuration file `Ansible/ax/default.json` will be used instead.
 
 > [!IMPORTANT]
-> When deploying a new Axiom instance, a new base images/snapshot will be created according to the Axiom configuration (**Ansible/axiom/default.json**) provided. Don't forget to remove the associated Axiom images/snapshot before destroying the Axiom instance using the **axiom_aws_cleanup.sh** script, which is available in the home folder on the Axiom instance or at **Ansible/roles/install_axiom/files/axiom_aws_cleanup.sh**.
+> When deploying a new Ax instance, a new base images/snapshot will be created according to the Ax configuration (**Ansible/ax/default.json**) provided. Don't forget to remove the associated Ax images/snapshot before destroying the Ax instance using the [axiom_aws_cleanup.sh](https://github.com/froyo75/SpREaD/blob/a7cf96d9ca79cc6d39e991d8ef40500e12f0494b/Ansible/roles/install_ax/files/axiom_aws_cleanup.sh) script, which is available in the home folder on the Ax instance or at `Ansible/roles/install_ax/files/axiom_aws_cleanup.sh`.
 
 > [!TIP]
-> A **recon_axiom.sh** script is available in the home folder on the Axiom instance to automate the process of reconnaissance and information gathering. It provides various techniques, including passive and active subdomain enumeration, port scanning, taking screenshots, nuclei scans, fetching known URLs, etc.
+> A [recon_ax.sh](https://github.com/froyo75/SpREaD/blob/a7cf96d9ca79cc6d39e991d8ef40500e12f0494b/Ansible/roles/install_ax/files/recon_ax.sh) script is available in the home folder on the Ax instance to automate the process of reconnaissance and information gathering. It provides various techniques, including passive and active subdomain enumeration, port scanning, taking screenshots, nuclei scans, fetching known URLs, etc.
 
 ### Configuring a new Evilginx instance
 
@@ -336,8 +336,8 @@ To define a custom Docker service, simply create a new subfolder in `Docker/` wi
 
 **Example**
 ```shell
-$ mkdir Docker/rtX-axiom
-$ cp -r Docker/evilginx Docker/evilginx/rtX-axiom
+$ mkdir Docker/rtX-EvilCustom
+$ cp -r Docker/evilginx Docker/evilginx/rtX-evil
 ```
 #### Setup a new NextCloud server
 
