@@ -157,10 +157,10 @@ $ cp rules.v4 Ansible/iptables/ax/rtX-ax
 To set up a new Ax controller instance, you need to create a new Ax profile and add it to the Ansible folder: `Ansible/ax/<ansible_inventory_hostname>/axiom.json`. If no profile is found, the default configuration file `Ansible/ax/default.json` will be used instead.
 
 > [!IMPORTANT]
-> When deploying a new Ax AWS instance, a new base images/snapshot will be created according to the Ax configuration. Before destroying the Ax instance, remember to remove the associated AMI image using the [axiom_aws_cleanup.sh](https://github.com/froyo75/SpREaD/blob/a7cf96d9ca79cc6d39e991d8ef40500e12f0494b/Ansible/roles/install_ax/files/axiom_aws_cleanup.sh) script, which is available in the home folder on the Ax instance or at `Ansible/roles/install_ax/files/axiom_aws_cleanup.sh`.
+> When deploying a new Ax AWS instance, a new base images/snapshot will be created according to the Ax configuration. Before destroying the Ax instance(s), remember to remove the associated AMI image using the [axiom_aws_cleanup.sh](https://github.com/froyo75/SpREaD/blob/a7cf96d9ca79cc6d39e991d8ef40500e12f0494b/Ansible/roles/install_ax/files/axiom_aws_cleanup.sh) script, which is available in the home folder on the Ax instance or at `Ansible/roles/install_ax/files/axiom_aws_cleanup.sh`.
 
 > [!TIP]
-> A [recon_ax.sh](https://github.com/froyo75/SpREaD/blob/a7cf96d9ca79cc6d39e991d8ef40500e12f0494b/Ansible/roles/install_ax/files/recon_ax.sh) script is available in the home folder on the Ax instance to automate the process of reconnaissance and information gathering. It provides various techniques, including passive and active subdomain enumeration, port scanning, taking screenshots, nuclei scans, fetching known URLs, etc.
+> A [recon_ax.sh](https://github.com/froyo75/SpREaD/blob/a7cf96d9ca79cc6d39e991d8ef40500e12f0494b/Ansible/roles/install_ax/files/recon_ax.sh) script is also available in the home folder on the Ax instance to automate the process of reconnaissance and information gathering. It provides various techniques, including passive and active subdomain enumeration, port scanning, taking screenshots, nuclei scans, fetching known URLs, etc.
 
 ### Configuring a new Evilginx instance
 
