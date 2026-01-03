@@ -104,7 +104,7 @@ id_rto3.pub
 The `createNewTerraInfra.sh` script is designed to simplify the creation of a new infrastructure project folder.
 
 ```shell
-Usage: ./createNewTerraInfra.sh <Operation Name (example:rtX)> <Admin Email Address (example:rtops@example.com)> <Authorized Keys Folder (example:./ssh/rtX)> <Infra Name (example:mycompany)> <Provider Name (aws|digitalocean|azure)> <Service Type 1,Service Type 2,... (example: recon,ax,simple-smtp,simple-cdn,evilginx,evilginx-cdn,evilginx-cdn-adfs,nextcloud,mailu,gophish,c2proxy,clonesite,brc4,cs,havoc)> [global infra env variables file path (default: Terraform/infra.env)]
+Usage: ./createNewTerraInfra.sh <Operation Name (example:rtX)> <Admin Email Address (example:rtops@example.com)> <Authorized Keys Folder (example:./ssh/rtX)> <Infra Name (example:mycompany)> <Provider Name (aws|digitalocean|azure)> <Service Type 1,Service Type 2,... (example: recon,ax,simple-smtp,simple-cdn,evilginx,evilginx-cdn,evilginx-cdn-adfs,nextcloud,mailu,gophish,c2proxy,c2proxy-cdn,clonesite,brc4,cs,havoc)> [global infra env variables file path (default: Terraform/infra.env)]
 ```
 
 Once the new project folder is created successfully, simply modify the template variables (in the `<vps_service_type>.tfvars` file) according to your needs and run the `init-infra.sh` script to deploy your new infrastructure.
@@ -151,7 +151,7 @@ $ cp rules.v4 Ansible/iptables/ax/rtX-ax
 > Various samples of **rules.v4** iptables rule configurations are available in **Ansible/iptables/<vps_service_type>** folder.
 
 > [!NOTE]
-> If no iptables rules are provided, the default rules located in **Ansible/iptables/<vps_service_type>/rules.v4** will be used instead for the corresponding service type (e.g. c2proxy, c2server, clonesite, evilginx2, gophish, mailu, ax, recon or website).
+> If no iptables rules are provided, the default rules located in **Ansible/iptables/<vps_service_type>/rules.v4** will be used instead for the corresponding service type (e.g. c2proxy, c2proxy-cdn, c2server, clonesite, evilginx2, gophish, mailu, ax, recon or website).
 
 ### Configuring a new Ax controller
 
