@@ -247,9 +247,9 @@ $ cp redirect.rules Ansible/redirect_rules/toto.com
 
 ### Setup C2Proxy + CDN
 
-C2Proxy is automatically deployed using the `c2proxy-cdn` service type with Terraform. It can also be deployed using the Ansible playbook `Ansible/init-c2proxy-cdn.yml`.
+C2Proxy with CDN support is automatically deployed using the `c2proxy-cdn` service type with Terraform. It can also be deployed using the Ansible playbook `Ansible/init-c2proxy-cdn.yml`.
 
-The following variables, `c2_ip_address` and `redir_target`, can be defined in the playbook to customize the C2Proxy installation.
+The following variables: `c2_ip_address` and `redir_target` can be defined in the playbook to customize the C2Proxy installation.
 
 **Example**
 ```shell
