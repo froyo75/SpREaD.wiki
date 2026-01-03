@@ -245,6 +245,34 @@ $ cp redirect.rules Ansible/redirect_rules/toto.com
 > [!IMPORTANT]
 > Dynamic redirect rules work with the Apache2 service only.
 
+### Setup C2Proxy + CDN
+
+C2Proxy is automatically deployed using the `c2proxy-cdn` service type with Terraform. It can also be deployed using the Ansible playbook `Ansible/init-c2proxy-cdn.yml`.
+
+The following variables, `c2_ip_address` and `redir_target`, can be defined in the playbook to customize the C2Proxy installation.
+
+**Example**
+```shell
+# Install & Configure a C2Proxy with CDN support
+- hosts: c2proxy
+  gather_facts: true
+  vars:
+   c2_ip_address: <C2 IP Address>
+   redir_target: https://www.office.com
+   virtual_host_template: c2proxy-cdn.j2
+   web_service: nginx
+   noautostart: true
+  roles:
+    - configure_letsencrypt
+    - install_nginx
+```
+
+> [!NOTE]
+> Use the `-e` option with ansible-playbook command to pass variables from the command line.
+
+> [!IMPORTANT]
+> C2Proxy with CDN works only with the NGINX service.
+
 ### Setup a new C2 server
 
 To deploy a new C2 server, a new subfolder need to be created in `Ansible/<havoc|cobaltstrike|brc4>/` with the instance name given in the `<C2_Name>.tfvars` template file.
