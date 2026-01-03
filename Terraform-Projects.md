@@ -20,6 +20,7 @@
 | brc4.tfvars      | Variable definitions for deploying one or multiple BRC4 servers                                                                                                                 |
 | havoc.tfvars | Variable definitions for deploying one or multiple Havoc team servers |
 | c2proxy.tfvars   | Variable definitions for deploying one or multiple C2Proxies                                                                                                                    |
+| c2proxy-cdn.tfvars   | Variable definitions for deploying one or multiple C2Proxies + CDN support                                                                                                                    |
 | clonesite.tfvars | Variable definitions for deploying one or multiple Clonesites                                                                                                                   |
 | gophish.tfvars   | Variable definitions for deploying one or multiple Gophish servers                                                                                                              |
 | gophish-evilginx.tfvars   | Variable definitions for deploying one or multiple Gophish servers with Evilginx support                                                                                                              |
@@ -41,6 +42,7 @@
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | secgrp-ax.tf  | Contain firewall rules for Ax servers                                                                       |
 | secgrp-c2proxy.tf      | Contain firewall rules for C2proxy servers                                                            |
+| secgrp-c2proxy-cdn.tf      | Contain firewall rules for C2proxy servers                                                            |
 | secgrp-c2server.tf   | Contain firewall rules for C2 servers                                                            |
 | secgrp-clonesite.tf | Contain firewall rules for Clonesite servers                                                       |
 | secgrp-gophish.tf   | Contain firewall rules for Gophish servers                 |
@@ -124,7 +126,7 @@ hosts = {
 > The **vps_volume_size variable** sets the root block device size of the instance in gibibytes (GiB). Use **-1** for the default size (8GiB).
 
 > [!TIP]
-> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, ax.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
+> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, c2proxy-cdn.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, ax.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, c2proxy-cdn, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
 
 ## Digital Ocean
 **Digital Ocean Folders Description**
@@ -135,6 +137,7 @@ hosts = {
 | brc4.tfvars      | Variable definitions for deploying one or multiple BRC4 servers                                                                                                                 |
 | havoc.tfvars | Variable definitions for deploying one or multiple Havoc team servers |
 | c2proxy.tfvars   | Variable definitions for deploying one or multiple C2Proxies                                                                                                                    |
+| c2proxy-cdn.tfvars   | Variable definitions for deploying one or multiple C2Proxies + CDN support                                                                                                                   |
 | clonesite.tfvars | Variable definitions for deploying one or multiple Clonesites                                                                                                                   |
 | gophish.tfvars   | Variable definitions for deploying one or multiple Gophish servers                                                                                                              |
 | gophish-evilginx.tfvars   | Variable definitions for deploying one or multiple Gophish servers with Evilginx support                                                                                                              |
@@ -206,7 +209,7 @@ hosts = {
 ```
 
 > [!TIP]
-> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, ax.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
+> Each variables definitions file (*e.g. havoc.tfvars, brc4.tfvars, cs.tfvars, c2proxy.tfvars, c2proxy-cdn.tfvars, clonesite.tfvars, evilginx.tfvars, evilginx-cdn.tfvars, gophish.tfvars, mailu.tfvars, nextcloud.tfvars, ax.tfvars, recon.tfvars*) contains a set of variables as an example for deploying a specific service type (*e.g. brc4, c2proxy, c2proxy-cdn, clonesite etc.*). These variables can be combined together into a single variables definitions file to build a custom infrastructure including multiple services such as C2Proxies, Clonesites, C2Servers etc.
 
 ## Azure
 **Azure Folders Description**
