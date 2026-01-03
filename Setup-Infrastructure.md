@@ -245,7 +245,7 @@ $ cp redirect.rules Ansible/redirect_rules/toto.com
 > [!IMPORTANT]
 > Dynamic redirect rules work with the Apache2 service only.
 
-### Setup C2Proxy + CDN
+### Setup a new C2Proxy + CDN server
 
 C2Proxy with CDN support is automatically deployed using the `c2proxy-cdn` service type with Terraform. It can also be deployed using the Ansible playbook `Ansible/init-c2proxy-cdn.yml`.
 
