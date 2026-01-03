@@ -13,7 +13,7 @@ SpREaD is a framework for building a Red Team infrastructure in an automated way
 - Configure a new CDN using Azure RM with Terraform
 - Configure a new smtp domain using Mailgun with Terraform
 - Create and deploy a new VPS with firewall+sshd hardening
-- Configure a new C2Proxy (with Let's Encrypt + CDN or dynamic redirect.rules support)
+- Configure a new C2Proxy (with Let's Encrypt + dynamic redirect.rules or CDN support)
 - Configure a new Clonesite (with Let's Encrypt support)
 - Configure a new C2 server ([Havoc](https://havocframework.com/), [BRC4](https://bruteratel.com/) and [Cobalt Strike](https://www.cobaltstrike.com/) support only)
 - Configure DNS records (+ SMTP templates) using Gandi's APIs
