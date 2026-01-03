@@ -128,6 +128,7 @@ Once the new project folder is created successfully, simply modify the template 
 | gophish | no | init-gophish.yml |
 | clonesite  | yes | init-clonesite.yml |
 | c2proxy  | yes | init-c2proxy.yml |
+| c2proxy-cdn  | yes | init-c2proxy-cdn.yml |
 | ax | yes | init-ax.yml |
 | recon | no | n/a |
 
