@@ -49,6 +49,7 @@
 | init-vps.yml                                  | Ansible playbook for deploying and hardening a new VPS                                                                                          |
 | init-clonesite.yml                            | Ansible playbook for deploying a new clonesite                                                                                                  |
 | init-c2proxy.yml                              | Ansible playbook for deploying a new C2Proxy                                                                                                    |
+| init-c2proxy-cdn.yml                              | Ansible playbook for deploying a new C2Proxy with NGINX + CDN                                                                                                    |
 | init-c2server.yml                                   | Ansible playbook for deploying a new C2 server                                                                                                         |
 | init-gophish.yml                              | Ansible playbook for deploying a new Gophish server                                                                                             |
 | init-gophish-evilginx.yml                             | Ansible playbook for deploying a new Gophish server with Evilginx support                                                                                             |
@@ -63,6 +64,7 @@
 | --------- | ------------------ |
 | c2server      | ratel or boomerang (brc4) |
 | c2proxy   | N/A                |
+| c2proxy-cdn   | N/A                |
 | ax     | N/A                |
 | clonesite | N/A                |
 | evilginx | N/A |
@@ -92,6 +94,7 @@
 | Template Path                                            | Description                                                       |
 | -------------------------------------------------------- | ----------------------------------------------------------------- |
 | Ansible/roles/install_nginx/templates/default.j2 | Default HTTP/HTTPS template configuration |
+| Ansible/roles/install_nginx/templates/c2proxy-cdn.j2 | C2Proxy configuration with Let's Encrypt + CDN support |
 | Ansible/roles/install_nginx/templates/evilginx-cdn.j2 | HTTP/HTTPS template configuration for Evilginx with CDN support |
 | Ansible/roles/install_nginx/templates/nginx.conf.j2 | NGINX server configuration |
 
